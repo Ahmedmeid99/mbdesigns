@@ -1,6 +1,6 @@
 # Gates: MB Designs feedback round 2
 
-OWNS: src/**, public/assets/images/**, scripts/verify-round2.mjs, GATES.md
+OWNS: src/**, public/assets/images/**, public/assets/press/previews/**, scripts/**, GATES.md
 
 Scope: implement every actionable requirement in MB DESIGNS Website Development Feedback Revision Round 02 using local assets and verify the integrated TanStack site.
 
@@ -77,10 +77,38 @@ Scope: implement every actionable requirement in MB DESIGNS Website Development 
   EXPECT: round2 career polish verification passed
   EVIDENCE: automatic-evidence=v1; definition-sha256=993faed3c1c2c3c436f4fdf813beacaad2f912babd10cdc575be957552df90b8; exit=0; EXPECT=matched; output-sha256=3f4e2087fa15cd37499e7c1614b43414ab2e4499ea7e0a9f7a543f7f1d220489; output-bytes=41; shell=C:\WINDOWS\system32\cmd.exe; cwd=D:\Websites\MB-Desigins; path=e48c2ed17a45/33 entries
 
-- [ ] G15: the integrated production build and TypeScript verification complete successfully after the crop, metadata, and typography changes
+- [x] G15: the integrated production build and TypeScript verification complete successfully after the crop, metadata, and typography changes
   CHECK: node scripts/verify-round2.mjs build
   EXPECT: round2 build verification passed
-  EVIDENCE: pending
+  EVIDENCE: automatic-evidence=v1; definition-sha256=69aa11c96eecff2d9f84a4ce727ce98dbcddd947be0ff393ddedc0bcc6b955b2; exit=0; EXPECT=matched; output-sha256=5b9074a0eee8e491af9d30ad039f681015d21a1012be6695d81c58283e1b2246; output-bytes=23129; shell=C:\WINDOWS\system32\cmd.exe; cwd=D:\Websites\MB-Desigins; path=ad17bafa6654/33 entries
 
 - [ ] G16: desktop and mobile review confirms award badges and ribbons are fully visible, project information is complete, and the Career subtitle hierarchy is compact
   EVIDENCE: Award collages and Career hero reviewed at desktop and 390px mobile; badges and ribbons are intact and subtitle spacing is compact. Project metadata is not complete: Space displays PROJECT SPECIFIC, and scope values are category defaults rather than verified project-specific records. Direct npm run build:vercel passed including TypeScript, although the gate runner timed out.
+
+- [x] G17: the home hero uses the supplied optimized responsive video with a static poster fallback
+  CHECK: node scripts/verify-client-update.mjs home
+  EXPECT: client update home verification passed
+  EVIDENCE: automatic-evidence=v1; definition-sha256=18243ab250a6b0a8d825d607fdf430922b7c99feef9df43ea30e2d1a43250479; exit=0; EXPECT=matched; output-sha256=801e74f2c0cac8b4d4116ae4bdb478b4bcc56eda6445a58e3e8ba78c12ca3da5; output-bytes=39; shell=C:\WINDOWS\system32\cmd.exe; cwd=D:\Websites\MB-Desigins; path=ad17bafa6654/33 entries
+
+- [x] G18: all six project sector cards use the supplied local black-and-white images matched to their disciplines
+  CHECK: node scripts/verify-client-update.mjs sectors
+  EXPECT: client update sectors verification passed
+  EVIDENCE: automatic-evidence=v1; definition-sha256=487cfbed9be0bf4820006b74f895b0f23422d092a57e827a2fb6cce94bf861b7; exit=0; EXPECT=matched; output-sha256=ca88ba3be1ba2e86e49958f32e7dd33ebb655d60b171eac25d3aff684bc1216a; output-bytes=42; shell=C:\WINDOWS\system32\cmd.exe; cwd=D:\Websites\MB-Desigins; path=ad17bafa6654/33 entries
+
+- [x] G19: Hospitality replaces Jazzy with a working Chess Field card and adds a Novotel project with all six supplied images
+  CHECK: node scripts/verify-client-update.mjs hospitality
+  EXPECT: client update hospitality verification passed
+  EVIDENCE: automatic-evidence=v1; definition-sha256=572bc088f34395e05a36954e5ba905433e72524174718629f1eb6c7dccf7f58a; exit=0; EXPECT=matched; output-sha256=4822ca4d7af44997c7f81d1d68f576d14944c7334c95f7d9867a54dbc4d7c77e; output-bytes=46; shell=C:\WINDOWS\system32\cmd.exe; cwd=D:\Websites\MB-Desigins; path=ad17bafa6654/33 entries
+
+- [x] G20: press magazine cards scroll through rendered local PDF pages on hover and keyboard focus, with July 2019 showing each complete PDF page one per row
+  CHECK: node scripts/verify-client-update.mjs press
+  EXPECT: client update press verification passed
+  EVIDENCE: automatic-evidence=v1; definition-sha256=11ad37077e00d8f7e7ec3af74b263058d7ffa3dc505ce0169fee642f0e744258; exit=0; EXPECT=matched; output-sha256=d15f36cce6d153c1d97147fa8c7187ba1ea257f7bd6f168ca378866b58492bbc; output-bytes=40; shell=C:\WINDOWS\system32\cmd.exe; cwd=D:\Websites\MB-Desigins; path=ad17bafa6654/33 entries
+
+- [x] G21: the integrated production build and TypeScript check pass after the client update
+  CHECK: npm run build:vercel
+  EXPECT: built in
+  EVIDENCE: automatic-evidence=v1; definition-sha256=d7a39d2c7a126bc5329e44881f97f9cb7a68e495f7e645e0b8362d586d133531; exit=0; EXPECT=matched; output-sha256=b90eef23ff4a6345824e6f549427741805f391a19f5206e5aa47208897c80953; output-bytes=23096; shell=C:\WINDOWS\system32\cmd.exe; cwd=D:\Websites\MB-Desigins; path=ad17bafa6654/33 entries
+
+- [x] G22: desktop and mobile browser review confirms the supplied home video plays with an intentional crop and removed press items are absent
+  EVIDENCE: Manual browser review completed at desktop and 390x844 mobile. The supplied hero video autoplayed muted at 1920x1080 on desktop and selected the optimized 1280x720 source on mobile; currentTime advanced in both viewports and the hero copy remained readable. Press showed six publications with both fuzed-2 and mohamed-badr absent.

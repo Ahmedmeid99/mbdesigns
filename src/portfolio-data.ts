@@ -3,6 +3,7 @@ type ProjectCard = {
   image: string
   shape: 'portrait' | 'wide' | 'medium'
   slug: string
+  routeCategory?: string
 }
 
 type CategoryDetail = {
@@ -20,11 +21,12 @@ const projectSlug = (name: string) => name
   .replace(/[^a-z0-9]+/g, '-')
   .replace(/^-|-$/g, '')
 
-const card = (name: string, image: string, shape: ProjectCard['shape'] = 'medium'): ProjectCard => ({
+const card = (name: string, image: string, shape: ProjectCard['shape'] = 'medium', routeCategory?: string): ProjectCard => ({
   name,
   image,
   shape,
   slug: projectSlug(name),
+  routeCategory,
 })
 
 export const architectureProjects = [
@@ -36,7 +38,7 @@ export const architectureProjects = [
 
 export const projectCategories = [
   {
-    slug: 'architecture', name: 'ARCHITECTURE', image: '/assets/images/projects/beb217_466180a7bf63450abb43b2388160a908.webp',
+    slug: 'architecture', name: 'ARCHITECTURE', image: '/assets/images/sectors/sector-architecture-bw.webp',
     detail: {
       hero: '/assets/images/projects/beb217_466180a7bf63450abb43b2388160a908.webp', heroLines: ['ARCHITECTURE', 'THAT BALANCES'],
       subtitle: 'VISION, FUNCTION, AND TIMELESS DESIGN', layout: 'three-standard',
@@ -44,7 +46,7 @@ export const projectCategories = [
     },
   },
   {
-    slug: 'corporate', name: 'CORPORATE', image: '/assets/images/projects/beb217_1bf6fd72a4b24e378c3335b33fdd9078.webp',
+    slug: 'corporate', name: 'CORPORATE', image: '/assets/images/sectors/sector-corporate-bw.webp',
     detail: {
       hero: '/assets/images/projects/beb217_1bf6fd72a4b24e378c3335b33fdd9078.webp', heroLines: ['WORK ENVIRONMENTS', 'DESIGNED TO INSPIRE'],
       subtitle: 'PRODUCTIVITY, COLLABORATION, AND INNOVATION', layout: 'three-standard',
@@ -61,7 +63,7 @@ export const projectCategories = [
     },
   },
   {
-    slug: 'retail-and-commercial', name: 'RETAIL & COMMERCIAL', image: '/assets/images/projects/beb217_5fd7691487da48c0bb9d096fe4ddf38b.webp',
+    slug: 'retail-and-commercial', name: 'RETAIL & COMMERCIAL', image: '/assets/images/sectors/sector-retail-commercial-bw.webp',
     detail: {
       hero: '/assets/images/projects/beb217_5fd7691487da48c0bb9d096fe4ddf38b.webp', heroLines: ['COMMERCIAL', 'SPACES THAT STRENGTHEN'],
       subtitle: 'BRANDS AND CONNECT WITH CUSTOMERS', layout: 'two-tall',
@@ -78,7 +80,7 @@ export const projectCategories = [
     },
   },
   {
-    slug: 'food-and-beverage', name: 'FOOD & BEVERAGE', image: '/assets/images/projects/beb217_70911a3f90ec47c3ab5a0d8d810f6c5f.webp',
+    slug: 'food-and-beverage', name: 'FOOD & BEVERAGE', image: '/assets/images/sectors/sector-food-beverage-bw.webp',
     detail: {
       hero: '/assets/images/projects/beb217_70911a3f90ec47c3ab5a0d8d810f6c5f.webp', heroLines: ['THOUGHTFULLY', 'CRAFTED INTERIORS'],
       subtitle: 'THAT ELEVATE EVERY CULINARY EXPERIENCE', layout: 'three-compact',
@@ -95,19 +97,20 @@ export const projectCategories = [
     },
   },
   {
-    slug: 'hospitality', name: 'HOSPITALITY', image: '/assets/images/projects/beb217_33eb17df6b8f4e08b9af72983e332a73.webp',
+    slug: 'hospitality', name: 'HOSPITALITY', image: '/assets/images/sectors/sector-hospitality-bw.webp',
     detail: {
       hero: '/assets/images/projects/beb217_5f1b618637b545019c004fc1231e101f.webp', heroLines: ['RESTFUL STAYS', 'SHAPED BY COMFORT'],
       subtitle: 'CALM, WELCOMING SPACES DESIGNED AROUND THE GUEST EXPERIENCE.', layout: 'two-tall',
       projects: [
-        card('JAZZY', '/assets/images/hospitality-01.webp', 'portrait'),
+        card('CHESS FIELD', '/assets/images/architecture-chess.webp', 'portrait', 'architecture'),
         card('COURTYARD BY MARRIOTT', '/assets/images/hospitality-02.webp', 'wide'),
+        card('NOVOTEL', '/assets/images/projects/novotel/novotel-marsa-alam-01.webp', 'wide'),
       ],
     },
   },
 
   {
-    slug: 'residential', name: 'RESIDENTIAL', image: '/assets/images/projects/beb217_7d345590eeb748c6999ce9316fc990d4.webp',
+    slug: 'residential', name: 'RESIDENTIAL', image: '/assets/images/sectors/sector-residential-bw.webp',
     detail: {
       hero: '/assets/images/residential-04.webp', heroLines: ['HOMES', 'DESIGNED TO INSPIRE'],
       subtitle: 'COMFORT, ELEGANCE, AND LASTING MEMORIES', layout: 'three-compact',

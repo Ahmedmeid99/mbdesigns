@@ -91,7 +91,7 @@ function ProjectCategoryPage() {
                 <Link
                   className="detail-project-link"
                   to="/projects/$category/$project"
-                  params={{ category: slug, project: project.slug }}
+                  params={{ category: project.routeCategory ?? slug, project: project.slug }}
                   key={`${project.name}-${index}`}
                   aria-label={`View ${project.name} project`}
                 >

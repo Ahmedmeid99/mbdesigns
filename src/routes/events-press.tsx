@@ -244,9 +244,29 @@ function EventsPressPage() {
               </div>
               <div className="press-publications" aria-label="Press publications">
                 {pressPublications.map((publication) => (
-                  <a className="press-publication" href={`/assets/press/${publication.slug}.pdf`} key={publication.slug} target="_blank" rel="noopener noreferrer" aria-label={`Read ${publication.title}, PDF, ${publication.size}, opens in a new tab`}>
+                  <a className={'pageFit' in publication && publication.pageFit === 'contain' ? 'press-publication press-publication--contain' : 'press-publication'} href={`/assets/press/${publication.slug}.pdf`} key={publication.slug} target="_blank" rel="noopener noreferrer" aria-label={`Read ${publication.title}, PDF, ${publication.size}, opens in a new tab`}>
                     <div className="press-publication__cover">
-                      <img src={`/assets/press/${publication.slug}-cover.webp`} alt={`${publication.title} first page`} width="750" height="1000" loading="lazy" decoding="async" />
+                      <div
+                        className="press-publication__pages"
+                        style={{
+                          height: `${publication.pageCount * 100}%`,
+                          '--page-height': `${100 / publication.pageCount}%`,
+                          '--scroll-distance': `${((publication.pageCount - 1) / publication.pageCount) * 100}%`,
+                          '--scroll-duration': `${Math.max(3, publication.pageCount * 1.65)}s`,
+                        } as React.CSSProperties}
+                      >
+                        {Array.from({ length: publication.pageCount }, (_, pageIndex) => (
+                          <img
+                            src={`/assets/press/previews/${publication.slug}-${pageIndex + 1}.webp`}
+                            alt={pageIndex === 0 ? `${publication.title} first page` : ''}
+                            width="640"
+                            height="853"
+                            loading="lazy"
+                            decoding="async"
+                            key={`${publication.slug}-${pageIndex + 1}`}
+                          />
+                        ))}
+                      </div>
                     </div>
                     <span className="press-publication__edition">{publication.edition}</span>
                     <h3>{publication.title}</h3>

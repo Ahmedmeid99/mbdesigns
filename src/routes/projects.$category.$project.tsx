@@ -93,7 +93,7 @@ function SingleProjectPage() {
               {relatedProjects.map((project) => (
                 <Link
                   to="/projects/$category/$project"
-                  params={{ category: categorySlug, project: project.slug }}
+                  params={{ category: project.routeCategory ?? categorySlug, project: project.slug }}
                   key={project.slug}
                   aria-label={`View ${project.name}`}
                 >

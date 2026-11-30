@@ -850,39 +850,39 @@ export const projectDetails = [
     ]
   },
   {
-    "title": "JAZZY",
-    "slug": "jazzy",
+    "title": "NOVOTEL",
+    "slug": "novotel",
     "category": "hospitality",
     "sector": "HOSPITALITY",
-    "location": "New Cairo City, Cairo Governorate, Egypt",
+    "location": "Marsa Alam, Red Sea Governorate, Egypt",
     "gallery": [
       {
-        "src": "/assets/images/projects/beb217_33eb17df6b8f4e08b9af72983e332a73.webp",
+        "src": "/assets/images/projects/novotel/novotel-marsa-alam-01.webp",
         "width": 1920,
         "height": 1080
       },
       {
-        "src": "/assets/images/projects/beb217_3f51cf0009c14a939a0ad1f68dc970ae.webp",
+        "src": "/assets/images/projects/novotel/novotel-marsa-alam-02.webp",
         "width": 1920,
         "height": 1080
       },
       {
-        "src": "/assets/images/projects/beb217_a820398b636d4e36889b2a056d017eea.webp",
+        "src": "/assets/images/projects/novotel/novotel-marsa-alam-03.webp",
         "width": 1920,
         "height": 1080
       },
       {
-        "src": "/assets/images/projects/beb217_a48b296ba6404d31aa493bad194a09b9.webp",
+        "src": "/assets/images/projects/novotel/novotel-marsa-alam-04.webp",
         "width": 1920,
         "height": 1080
       },
       {
-        "src": "/assets/images/projects/beb217_24f6687d739d4ec3b20dd02f97b2a6de.webp",
+        "src": "/assets/images/projects/novotel/novotel-marsa-alam-05.webp",
         "width": 1920,
         "height": 1080
       },
       {
-        "src": "/assets/images/projects/beb217_1d03984eaf4e4c53bc9fbcce310ee300.webp",
+        "src": "/assets/images/projects/novotel/novotel-marsa-alam-06.webp",
         "width": 1920,
         "height": 1080
       }

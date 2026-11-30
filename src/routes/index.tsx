@@ -16,6 +16,7 @@ export const Route = createFileRoute('/')({
         content: 'MB Designs creates enduring architecture and interior environments across residential, corporate, retail and hospitality sectors.',
       },
     ],
+    links: [{ rel: 'preload', as: 'image', href: '/assets/images/hero.webp' }],
   }),
   component: HomePage,
 })
@@ -29,43 +30,43 @@ const sectors = [
   { name: 'HOSPITALITY', copy: 'CALM, WELCOMING DESTINATIONS DESIGNED AROUND COMFORT AND THE GUEST EXPERIENCE.' },
 ] as const
 
-// 49 unique logo crops from the reference site's “Our Valued Partners” section,
-// reordered to feature leading real estate developers and international hospitality & luxury brands first.
+// 49 unique logo crops from the reference site's “Our Valued Partners” section.
+// Sector order follows the portfolio story: hospitality, residential, retail/commercial, then dining.
 const partnerOrder = [
-  // Real Estate Developers
+  // Hospitality
+  ['partner-29', 'Courtyard by Marriott'],
+  ['partner-27', 'ALL - Accor Live Limitless'],
+  ['partner-28', 'Novotel Hotels & Resorts'],
+  // Residential / Real Estate Developers
   ['partner-01', 'Mountain View'],
   ['partner-04', 'Palm Hills Developments'],
   ['partner-03', 'SODIC'],
   ['partner-05', 'Al Jazi Developments'],
   ['partner-02', 'Starlight Developments'],
   ['partner-06', 'Al Ahly Sabbour Developments'],
-  // International Hospitality & Luxury Brands
-  ['partner-29', 'Courtyard by Marriott'],
-  ['partner-27', 'ALL - Accor Live Limitless'],
-  ['partner-28', 'Novotel Hotels & Resorts'],
+  // Retail & Commercial
+  ['partner-26', 'EGO Your Fashion Destination'],
+  ['partner-13', 'Twinset Milano'],
+  ['partner-12', 'Pinko'],
+  ['partner-11', 'd store'],
+  ['partner-08', "Ravin'"],
   ['partner-23', 'Hugo Boss'],
   ['partner-16', 'Emporio Armani'],
   ['partner-09', 'Armani Exchange'],
   ['partner-07', 'Billionaire'],
   ['partner-10', 'DSquared2'],
-  ['partner-12', 'Pinko'],
-  ['partner-13', 'Twinset Milano'],
   ['partner-25', 'Elisabetta Franchi'],
   ['partner-24', 'Subaru'],
-  ['partner-32', "Casper & Gambini's"],
   ['partner-18', 'Asfour Crystal'],
-  // Premium Retail, Fitness & Corporate Brands
-  ['partner-11', 'd store'],
-  ['partner-26', 'EGO Your Fashion Destination'],
   ['partner-15', 'BeFit 360'],
   ['partner-14', 'The Science Gym'],
-  ['partner-08', "Ravin'"],
   ['partner-20', 'Fourteen'],
   ['partner-21', 'Shoeroom'],
   ['partner-17', 'Golden N'],
   ['partner-22', 'Samir & Aly'],
   ['partner-19', 'The Grocer'],
   // Destination F&B & Dining
+  ['partner-32', "Casper & Gambini's"],
   ['partner-47', 'Crimson Bar and Grill'],
   ['partner-48', 'Nüwa'],
   ['partner-35', "Carlo's"],
@@ -92,16 +93,18 @@ const clientLogos = partnerOrder.map(([id, name]) => [
   name,
 ] as const)
 
+// Keep each marquee row contiguous so the visible order matches partnerOrder.
+// Splitting by odd/even indices would mix hospitality, residential and retail.
+const clientLogoRowBreak = Math.ceil(clientLogos.length / 2)
 const clientLogoRows = [
-  clientLogos.filter((_, index) => index % 2 === 0),
-  clientLogos.filter((_, index) => index % 2 === 1),
+  clientLogos.slice(0, clientLogoRowBreak),
+  clientLogos.slice(clientLogoRowBreak),
 ]
 
 function HomePage() {
   const [ready, setReady] = useState(false)
   const [activeSector, setActiveSector] = useState(0)
   const pageRef = useRef<HTMLDivElement>(null)
-  const heroVideoRef = useViewportVideo()
 
   useEffect(() => {
     const tabs = pageRef.current?.querySelector<HTMLElement>('.home-sector-tabs')
@@ -147,17 +150,17 @@ function HomePage() {
       <main>
         <Container as="section" id="top" className="home-hero" fluid aria-labelledby="home-hero-title">
           <video
-            ref={heroVideoRef}
             className="home-hero-media"
             autoPlay
             muted
             loop
             playsInline
-            preload="auto"
+            preload="metadata"
+            poster="/assets/images/hero.webp"
             aria-label="MB Designs architectural project film"
           >
-            <source src="/assets/video/home-hero-2026-mobile.mp4" type="video/mp4" media="(max-width: 767px)" />
-            <source src="/assets/video/home-hero-2026.mp4" type="video/mp4" />
+            <source src="/assets/video/home-hero-sequence-mobile.mp4" type="video/mp4" media="(max-width: 767px)" />
+            <source src="/assets/video/home-hero-sequence.mp4" type="video/mp4" />
           </video>
           <div className="home-hero-shade" />
           <div className="home-hero-content">
@@ -374,58 +377,4 @@ function HomePage() {
       </main>
     </div>
   )
-}
-
-function useViewportVideo({ preloadAhead = false }: { preloadAhead?: boolean } = {}) {
-  const videoRef = useRef<HTMLVideoElement>(null)
-
-  useEffect(() => {
-    const video = videoRef.current
-    if (!video) return
-
-    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)')
-    let isVisible = false
-
-    const syncPlayback = () => {
-      const shouldPlay = isVisible && !document.hidden && !reducedMotion.matches
-      if (shouldPlay) {
-        void video.play().catch(() => {
-          // Autoplay can be denied by browser policy; keep the video paused on its current frame.
-        })
-      } else {
-        video.pause()
-      }
-    }
-
-    const playbackObserver = new IntersectionObserver(([entry]) => {
-      isVisible = entry.isIntersecting && entry.intersectionRatio >= 0.12
-      syncPlayback()
-    }, { threshold: [0, 0.12, 0.5] })
-
-    playbackObserver.observe(video)
-    document.addEventListener('visibilitychange', syncPlayback)
-    reducedMotion.addEventListener('change', syncPlayback)
-
-    let preloadObserver: IntersectionObserver | undefined
-    if (preloadAhead) {
-      preloadObserver = new IntersectionObserver(([entry]) => {
-        if (!entry.isIntersecting) return
-        video.preload = 'auto'
-        video.load()
-        syncPlayback()
-        preloadObserver?.disconnect()
-      }, { rootMargin: '40% 0px' })
-      preloadObserver.observe(video)
-    }
-
-    return () => {
-      playbackObserver.disconnect()
-      preloadObserver?.disconnect()
-      document.removeEventListener('visibilitychange', syncPlayback)
-      reducedMotion.removeEventListener('change', syncPlayback)
-      video.pause()
-    }
-  }, [preloadAhead])
-
-  return videoRef
 }
