@@ -20,7 +20,7 @@ const teamGroups = [
     { name: 'JANA MAGDY', role: 'JUNIOR INTERIOR DESIGNER', image: portrait('beb217_574179661cda4166846821034181c8f6', 'jpg') },
   ] },
   { name: 'TECHNICAL TEAM', members: [
-    { name: 'HUSSM ZINAL', role: 'SENIOR ID / TECHNICAL OFFICE MANAGER', image: portrait('beb217_cf520a2ae1e04e5c863bc1b7e7e05264', 'png', '0.49_0.30') },
+    { name: 'HUSSAM ZINAL', role: 'SENIOR ID / TECHNICAL OFFICE MANAGER', image: portrait('beb217_cf520a2ae1e04e5c863bc1b7e7e05264', 'png', '0.49_0.30') },
     { name: 'MINA GEORGE', role: 'TECHNICAL OFFICE MANAGER', image: portrait('beb217_77e11df7414a4e85b783ad1eb2cce304', 'png', '0.47_0.26') },
     { name: 'YOUSSEF SEDKI', role: 'INTERIOR DESIGNER / VISUALIZER', image: portrait('beb217_d45cfc1ed88c461f84e3faa80e95b2c4', 'png', '0.50_0.23') },
   ] },

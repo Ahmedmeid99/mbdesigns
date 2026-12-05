@@ -32,7 +32,6 @@ const awardProjectLocations: Record<string, string> = {
 
 const awardEntries = [
   {
-    number: '01',
     name: 'EASTOWN DUPLEX',
     category: 'RESIDENTIAL PROPERTY INTERIOR – PRIVATE RESIDENCE',
     image: '/assets/images/award-eastown.webp',
@@ -44,7 +43,6 @@ const awardEntries = [
     ],
   },
   {
-    number: '02',
     name: 'NUWA BY MORI CO',
     category: 'LEISURE INTERIOR CONCEPT',
     image: '/assets/images/award-nuwa.webp',
@@ -59,7 +57,6 @@ const awardEntries = [
 
 const luxuryEntries = [
   {
-    number: '01',
     name: 'GRAND RESIDENCE VILLA',
     category: 'BEST LUXURY RESIDENTIAL INTERIOR DESIGN IN EGYPT',
     image: '/assets/images/award-villa.webp',
@@ -71,7 +68,6 @@ const luxuryEntries = [
     ],
   },
   {
-    number: '02',
     name: 'LUXURY INTERIOR DESIGN STUDIO IN EGYPT',
     category: '',
     image: '/assets/images/award-studio-landscape.webp',
@@ -334,7 +330,7 @@ function AwardsPage() {
             {featuredStudioProjects.map((project, projectIndex) => (
               <article className={`featured-award-project${projectIndex % 2 === 1 ? ' featured-award-project--reverse' : ''}`} key={project.slug} data-reveal>
                 <header>
-                  <span>{String(projectIndex + 1).padStart(2, '0')} / {project.sector}</span>
+                  <span>{project.sector}</span>
                   <h3>{project.name}</h3>
                   <p className="award-project-location">{awardProjectLocations[project.slug]}</p>
                   <p>{project.copy}</p>
@@ -483,7 +479,7 @@ function EditorialAward({ entry, reverse = false, onOpen }: { entry: AwardEntry;
   return (
     <article className={`editorial-award${reverse ? ' editorial-award--reverse' : ''}`} aria-labelledby={headingId} data-reveal>
       <div className="editorial-copy">
-        <div className="editorial-title"><span>{entry.number}</span><h3 id={headingId}>{entry.name}</h3></div>
+        <div className="editorial-title"><h3 id={headingId}>{entry.name}</h3></div>
         {entry.category && <h4>{entry.category}</h4>}
         {projectLocation && <p className="award-project-location">{projectLocation}</p>}
         {entry.copy.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}

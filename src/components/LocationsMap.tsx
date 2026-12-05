@@ -93,7 +93,7 @@ export function LocationsMap() {
     <Container as="section" id="markets" className="locations-section" fluid aria-labelledby="locations-title">
       <Container className="section-pad">
         <header className="locations-heading">
-          <div><p className="locations-eyebrow">07 / ACROSS BORDERS</p><h2 id="locations-title">CONNECTED BY<br /><em>DESIGN.</em></h2></div>
+          <div><p className="locations-eyebrow">08 / ACROSS BORDERS</p><h2 id="locations-title">CONNECTED BY<br /><em>DESIGN.</em></h2></div>
           <p>Architecture and interiors shaped by place, culture and people.<span className="locations-hint">Hover to explore. Click or tap a country to keep its landmark open.</span></p>
         </header>
         <div className="locations-explorer">

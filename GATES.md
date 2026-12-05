@@ -112,3 +112,46 @@ Scope: implement every actionable requirement in MB DESIGNS Website Development 
 
 - [x] G22: desktop and mobile browser review confirms the supplied home video plays with an intentional crop and removed press items are absent
   EVIDENCE: Manual browser review completed at desktop and 390x844 mobile. The supplied hero video autoplayed muted at 1920x1080 on desktop and selected the optimized 1280x720 source on mobile; currentTime advanced in both viewports and the hero copy remained readable. Press showed six publications with both fuzed-2 and mohamed-badr absent.
+
+- [x] G23: Home portfolio copy keeps Architecture and Interiors above the heading and moves Cairo and Dubai directly below it
+  CHECK: node scripts/verify-feedback-dec3.mjs portfolio-copy
+  EXPECT: feedback portfolio copy verification passed
+  EVIDENCE: automatic-evidence=v1; definition-sha256=19209b3c4591eab5dd5adf8d48e3e121d7470cbe03f4b0ea9a8a115c94039c0e; exit=0; EXPECT=matched; output-sha256=c6fee78982ff372c350dc9355c14aebf47caf1378bb7a275d6ceafce4a2d20aa; output-bytes=44; shell=C:\WINDOWS\system32\cmd.exe; cwd=D:\Websites\MB-Desigins; path=0172218ed7f7/33 entries
+
+- [x] G24: Design Evolution uses a new image from the generic AI project collection while retaining a bold first paragraph and regular-weight second paragraph
+  CHECK: node scripts/verify-feedback-dec3.mjs design-evolution
+  EXPECT: feedback design evolution verification passed
+  EVIDENCE: automatic-evidence=v1; definition-sha256=13ee265e0d987347d907c00342827449b6e776b828df3e9e07db19a4346b0ac8; exit=0; EXPECT=matched; output-sha256=bb813d46dce7f540b110028d38ad661d6cad32d6396bdd285658b41bed0563a3; output-bytes=46; shell=C:\WINDOWS\system32\cmd.exe; cwd=D:\Websites\MB-Desigins; path=0172218ed7f7/33 entries
+
+- [x] G25: project imagery across Home and About represents Architecture, Residential, Corporate, Hospitality, Food and Beverage, and Retail and Commercial without consecutive same-sector imagery
+  CHECK: node scripts/verify-feedback-dec3.mjs sector-diversity
+  EXPECT: feedback sector diversity verification passed
+  EVIDENCE: automatic-evidence=v1; definition-sha256=12b37668c75c4e7ce999ce4b36185c1604c2e99047dff7d74ece593d8196e043; exit=0; EXPECT=matched; output-sha256=14ea11c40273330bcd419da44583934dd26badc24249be9241b9c383ce0a6ef4; output-bytes=46; shell=C:\WINDOWS\system32\cmd.exe; cwd=D:\Websites\MB-Desigins; path=0172218ed7f7/33 entries
+
+- [x] G26: Home includes all six requested service scopes in a dedicated responsive section between Selected Clients and Connected by Design
+  CHECK: node scripts/verify-feedback-dec3.mjs services
+  EXPECT: feedback services verification passed
+  EVIDENCE: automatic-evidence=v1; definition-sha256=9dff59596acd88f25901b9a69d1602bcbc463125da406c4d08b2bad7f3fe8e23; exit=0; EXPECT=matched; output-sha256=6b7ffa4298367cf481081ea336762e6b785c1afe620b6c232f57269460f54914; output-bytes=38; shell=C:\WINDOWS\system32\cmd.exe; cwd=D:\Websites\MB-Desigins; path=0172218ed7f7/33 entries
+
+- [x] G27: Projects sector titles, sector project titles, and award-winning project titles contain no sequential numeric prefixes
+  CHECK: node scripts/verify-feedback-dec3.mjs numbering
+  EXPECT: feedback numbering verification passed
+  EVIDENCE: automatic-evidence=v1; definition-sha256=d78c32c9a55464410d8069c1f9e6ea8d8f6f113d0576006c0cedc6066d959ee0; exit=0; EXPECT=matched; output-sha256=e857d5d01ca4c73f30019f437fc4395738917bd5c9cffeaa96571d757928f23a; output-bytes=39; shell=C:\WINDOWS\system32\cmd.exe; cwd=D:\Websites\MB-Desigins; path=0172218ed7f7/33 entries
+
+- [x] G28: all six sector heroes use local generic discipline imagery rather than images from individual portfolio projects
+  CHECK: node scripts/verify-feedback-dec3.mjs sector-covers
+  EXPECT: feedback sector cover verification passed
+  EVIDENCE: automatic-evidence=v1; definition-sha256=ca9ecec4b243e74ceefdcc666424f8219711c65d455a2bc6fd01237c05f00416; exit=0; EXPECT=matched; output-sha256=37019d7f0a256c83444c0a0fb7e95d5f4732889020d76a8e817d3d38ed4262e2; output-bytes=42; shell=C:\WINDOWS\system32\cmd.exe; cwd=D:\Websites\MB-Desigins; path=0172218ed7f7/33 entries
+
+- [x] G29: the Team page spells HUSSAM ZINAL correctly while retaining his existing portrait, title, and details
+  CHECK: node scripts/verify-feedback-dec3.mjs team-name
+  EXPECT: feedback team name verification passed
+  EVIDENCE: automatic-evidence=v1; definition-sha256=8dd205a6d0d3ba36e93f6f068ac85f99538b963e0dd07982ad7e39cfd7512356; exit=0; EXPECT=matched; output-sha256=62aa0b7ff32f08c2b4818a44319df100b8005db6ced09c662c4476aae3b8a693; output-bytes=39; shell=C:\WINDOWS\system32\cmd.exe; cwd=D:\Websites\MB-Desigins; path=0172218ed7f7/33 entries
+
+- [x] G30: the integrated production build and TypeScript check pass after the 03 December feedback changes
+  CHECK: npm run build:vercel
+  EXPECT: built in
+  EVIDENCE: automatic-evidence=v1; definition-sha256=d7a39d2c7a126bc5329e44881f97f9cb7a68e495f7e645e0b8362d586d133531; exit=0; EXPECT=matched; output-sha256=965d96b7b878c7744dc2ac79c3aecb3f66280b7c4858d74fa122840423c546d4; output-bytes=23937; shell=C:\WINDOWS\system32\cmd.exe; cwd=D:\Websites\MB-Desigins; path=0172218ed7f7/33 entries
+
+- [x] G31: desktop and mobile browser review confirms the revised Home flow, mixed-sector imagery, services layout, unnumbered titles, generic sector covers, and corrected Team name
+  EVIDENCE: Manual browser review completed at desktop and 390x844 mobile on http://localhost:3000. Home services, portfolio caption, About story typography, Projects sector cards, Architecture generic cover and gallery, Awards titles, and Team were inspected. Six reviewed routes had no horizontal overflow, computed Design Evolution paragraph weights were 700 and 400, and browser console errors/warnings were empty.

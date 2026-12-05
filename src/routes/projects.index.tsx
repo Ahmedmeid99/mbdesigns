@@ -82,7 +82,6 @@ function ProjectsPage() {
                   <img src={category.image} alt={`${category.name} projects`} width="1360" height="832" loading={index < 2 ? 'eager' : 'lazy'} decoding="async" />
                 </div>
                 <div className="project-category-meta">
-                  <span className="project-category-number">{String(index + 1).padStart(2, '0')}</span>
                   <h3>{category.name}</h3>
                 </div>
               </Link>

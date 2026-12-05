@@ -115,12 +115,12 @@ function AboutPage() {
             />
           </div>
           <div className="about-v2-story-grid">
-            <div className="about-v2-story-image" data-reveal>
+            <div className="about-v2-story-image" data-sector="corporate" data-reveal>
               <img
-                src="/assets/images/about-story-architecture.webp"
-                alt="Contemporary architecture with layered stone volumes and expansive glazing"
-                width="1536"
-                height="1024"
+                src="/assets/images/about-story-corporate-people.webp"
+                alt="People working and arriving at a contemporary corporate building"
+                width="1669"
+                height="942"
                 loading="eager"
                 decoding="async"
               />
@@ -141,7 +141,7 @@ function AboutPage() {
         </Container>
 
         <Container as="section" className="about-v2-philosophy" fluid aria-labelledby="about-v2-philosophy-title">
-          <div className="about-v2-philosophy-image" data-reveal>
+          <div className="about-v2-philosophy-image" data-sector="architecture" data-reveal>
             <img
               src="/assets/images/about-philosophy-architecture-v2.webp"
               alt="Contemporary stone and glass architecture with layered terraces"

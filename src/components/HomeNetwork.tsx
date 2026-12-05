@@ -4,8 +4,8 @@ import './HomeNetwork.css'
 
 export function HomeNetwork() {
   return (
-    <Container as="section" id="our-network" className="home-network" fluid aria-labelledby="home-network-title">
-      <img className="home-network__image" src="/assets/images/home-network-background.webp" alt="" width="1669" height="942" loading="lazy" decoding="async" />
+    <Container as="section" id="our-network" className="home-network" fluid aria-labelledby="home-network-title" data-sector="food-and-beverage">
+      <img className="home-network__image" src="/assets/images/valued-partners-fnb-wide.webp" alt="Warm restaurant interior with chandeliers, dining tables and dark timber detailing" width="1671" height="941" loading="lazy" decoding="async" />
       <div className="home-network__shade" />
       <Container className="home-network__content section-pad">
         <h2 id="home-network-title">

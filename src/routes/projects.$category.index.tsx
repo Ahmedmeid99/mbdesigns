@@ -80,7 +80,6 @@ function ProjectCategoryPage() {
                 <article className={`detail-project detail-project-${project.shape}`} data-reveal>
                   <div className="detail-project-media"><img src={project.image} alt={`${project.name} by MB Designs`} width="1280" height="1280" loading={index < 3 ? 'eager' : 'lazy'} decoding="async" /></div>
                   <div className="detail-project-caption">
-                    <span className="detail-project-number">{String(index + 1).padStart(2, '0')}</span>
                     <h3>{project.name}</h3>
                     <span className="detail-project-action">VIEW PROJECT</span>
                   </div>

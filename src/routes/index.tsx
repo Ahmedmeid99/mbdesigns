@@ -101,6 +101,33 @@ const clientLogoRows = [
   clientLogos.slice(clientLogoRowBreak),
 ]
 
+const services = [
+  {
+    name: 'ARCHITECTURE',
+    scope: ['Pre-Design Concept', 'Schematic Design', '3D Modelling', 'Design Development', 'Construction Documentation'],
+  },
+  {
+    name: 'SOFT & HARD LANDSCAPING',
+    scope: ['Conceptual Design', 'Schematic Design', '3D Modelling', 'Design Development', 'Construction Documentation'],
+  },
+  {
+    name: 'INTERIOR DESIGN SERVICES',
+    scope: ['Conceptual Design', 'Schematic Design', '3D Modelling', 'Design Development', 'Tender Documentation', 'FF&E'],
+  },
+  {
+    name: 'COST MANAGEMENT',
+    scope: ['Research Local Materials & Rates', 'Baseline Cost Establishment', 'BOQ & Value Engineering', 'Final Bid Analysis'],
+  },
+  {
+    name: 'PROJECT MANAGEMENT',
+    scope: ['Project Planning & Coordination', 'Compliance with Design', 'Variation Management', 'Oversee the Procurement of Site Materials', 'Ensure Quality, Cost-Effectiveness & Timely Delivery', 'Budget & Schedule Management'],
+  },
+  {
+    name: 'SITE SUPERVISION',
+    scope: ['Site Inspection & Monitoring', 'Coordination of On-Site Deliverables with Stakeholders', 'Coordination with Contractors', 'Coordination Between Different Disciplines', 'Oversee Site Progress', 'Quality Assurance', 'Periodic Reports with Risks & Mitigation'],
+  },
+] as const
+
 function HomePage() {
   const [ready, setReady] = useState(false)
   const [activeSector, setActiveSector] = useState(0)
@@ -156,11 +183,11 @@ function HomePage() {
             loop
             playsInline
             preload="metadata"
-            poster="/assets/images/hero.webp"
+            poster="/assets/images/home-hero-img9135-poster.webp"
             aria-label="MB Designs architectural project film"
           >
-            <source src="/assets/video/home-hero-sequence-mobile.mp4" type="video/mp4" media="(max-width: 767px)" />
-            <source src="/assets/video/home-hero-sequence.mp4" type="video/mp4" />
+            <source src="/assets/video/home-hero-img9135-mobile.mp4" type="video/mp4" media="(max-width: 767px)" />
+            <source src="/assets/video/home-hero-img9135.mp4" type="video/mp4" />
           </video>
           <div className="home-hero-shade" />
           <div className="home-hero-content">
@@ -204,19 +231,20 @@ function HomePage() {
                 </Link>
               </div>
             </div>
-            <Link className="home-project-feature" to="/projects" data-reveal aria-label="Explore all MB Designs projects">
+            <Link className="home-project-feature" to="/projects" data-sector="architecture" data-reveal aria-label="Explore all MB Designs projects">
               <img
-                src="/assets/images/home-studio-residential-empty.webp"
-                alt="Residential living room with warm timber, sculptural furnishings and natural light"
-                width="1674"
-                height="939"
+                src="/assets/images/home-work-architecture.webp"
+                alt="Contemporary architecture with layered stone volumes and glazed façades"
+                width="1536"
+                height="1024"
                 loading="lazy"
                 decoding="async"
               />
               <span className="home-project-feature__shade" />
               <span className="home-project-feature__caption">
-                <small>ARCHITECTURE · INTERIORS · CAIRO · DUBAI</small>
+                <small className="home-project-feature__discipline">ARCHITECTURE · INTERIORS</small>
                 <strong>EXPLORE THE PORTFOLIO</strong>
+                <small className="home-project-feature__markets">CAIRO · DUBAI</small>
                 <ArrowIcon />
               </span>
             </Link>
@@ -237,12 +265,12 @@ function HomePage() {
               <ArrowIcon />
             </Link>
           </div>
-          <div className="home-studio-visual" data-reveal>
+          <div className="home-studio-visual" data-sector="residential" data-reveal>
             <img
-              src="/assets/images/home-work-architecture.webp"
-              alt="Contemporary architecture with layered stone volumes and glazed façades"
-              width="1536"
-              height="1024"
+              src="/assets/images/home-studio-residential-empty.webp"
+              alt="Residential living room with warm timber, sculptural furnishings and natural light"
+              width="1674"
+              height="939"
               loading="eager"
               decoding="async"
             />
@@ -255,8 +283,8 @@ function HomePage() {
         </Container>
 
         <Container as="section" className="home-practice" fluid aria-labelledby="home-practice-title">
-          <div className="home-practice-media">
-            <img src="/assets/images/home-sectors-overview.webp" alt="Contemporary mixed-use architecture with landscaped terraces and public spaces" width="1254" height="1254" loading="lazy" decoding="async" />
+          <div className="home-practice-media" data-sector="corporate">
+            <img src="/assets/images/about-philosophy-workspace.webp" alt="Contemporary corporate workspace with daylight, planting and collaborative desks" width="1536" height="1024" loading="lazy" decoding="async" />
             <div />
             <p>FROM FIRST LINE<br />TO FINAL DETAIL.</p>
           </div>
@@ -297,12 +325,12 @@ function HomePage() {
         </Container>
 
         <Container as="section" className="home-recognition section-pad" aria-labelledby="home-recognition-title">
-          <div className="home-recognition-image" data-reveal>
+          <div className="home-recognition-image" data-sector="hospitality" data-reveal>
             <img
-              src="/assets/images/home-recognition-dining.webp"
-              alt="Dining interior with layered lighting, warm timber and refined lounge seating"
-              width="1254"
-              height="1254"
+              src="/assets/images/home-recognition-hospitality-resort.webp"
+              alt="Contemporary hospitality resort with a landscaped pool terrace and guest lounges"
+              width="1676"
+              height="939"
               loading="lazy"
               decoding="async"
             />
@@ -369,6 +397,30 @@ function HomePage() {
                   ))}
                 </div>
               </div>
+            ))}
+          </div>
+        </Container>
+
+        <Container as="section" id="services" className="home-services section-pad" aria-labelledby="home-services-title">
+          <SectionHeading
+            id="home-services-title"
+            eyebrow="07 / OUR SERVICES"
+            title={<>FROM VISION TO <em>DELIVERY</em></>}
+            description="Six integrated services bring design intent, technical rigor, cost control and on-site delivery into one coordinated practice."
+            align="start"
+          />
+          <div className="home-services-grid">
+            {services.map((service, index) => (
+              <article className="home-service" data-reveal style={{ '--delay': `${(index % 3) * 60}ms` } as CSSProperties} key={service.name}>
+                <header>
+                  <span>{String(index + 1).padStart(2, '0')}</span>
+                  <h3>{service.name}</h3>
+                </header>
+                <p>SCOPE OF SERVICES</p>
+                <ul>
+                  {service.scope.map((item) => <li key={item}>{item}</li>)}
+                </ul>
+              </article>
             ))}
           </div>
         </Container>
