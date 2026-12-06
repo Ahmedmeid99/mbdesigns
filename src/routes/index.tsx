@@ -283,8 +283,8 @@ function HomePage() {
         </Container>
 
         <Container as="section" className="home-practice" fluid aria-labelledby="home-practice-title">
-          <div className="home-practice-media" data-sector="corporate">
-            <img src="/assets/images/about-philosophy-workspace.webp" alt="Contemporary corporate workspace with daylight, planting and collaborative desks" width="1536" height="1024" loading="lazy" decoding="async" />
+          <div className="home-practice-media" data-sector="retail-and-commercial">
+            <img src="/assets/images/home-sectors-retail-commercial.webp" alt="Landscaped retail and commercial destination with active dining terraces and visitors" width="1600" height="900" loading="lazy" decoding="async" />
             <div />
             <p>FROM FIRST LINE<br />TO FINAL DETAIL.</p>
           </div>

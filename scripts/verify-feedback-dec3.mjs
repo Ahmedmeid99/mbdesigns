@@ -52,26 +52,26 @@ async function designEvolution() {
 async function sectorDiversity() {
   const [home, network, about] = await Promise.all([read('src/routes/index.tsx'), read('src/components/HomeNetwork.tsx'), read('src/routes/about.tsx')])
   const sectors = [...home.matchAll(/data-sector="([^"]+)"/g), ...network.matchAll(/data-sector="([^"]+)"/g), ...about.matchAll(/data-sector="([^"]+)"/g)].map((match) => match[1])
-  const expected = ['architecture', 'residential', 'corporate', 'hospitality', 'food-and-beverage', 'corporate', 'architecture']
+  const expected = ['architecture', 'residential', 'retail-and-commercial', 'hospitality', 'food-and-beverage', 'corporate', 'hospitality']
   assert(sectors.length === expected.length, `expected ${expected.length} sector-tagged project images, found ${sectors.length}`)
   assert(expected.every((sector, index) => sectors[index] === sector), `project image sequence is ${sectors.join(' -> ')}`)
   assert(sectors.every((sector, index) => index === 0 || sector !== sectors[index - 1]), 'consecutive project images repeat the same sector')
   const projectImages = [
     '/assets/images/home-work-architecture.webp',
     '/assets/images/home-studio-residential-empty.webp',
-    '/assets/images/about-philosophy-workspace.webp',
+    '/assets/images/home-sectors-retail-commercial.webp',
     '/assets/images/home-recognition-hospitality-resort.webp',
     '/assets/images/valued-partners-fnb-wide.webp',
     '/assets/images/about-story-corporate-people.webp',
-    '/assets/images/about-philosophy-architecture-v2.webp',
+    '/assets/images/about-philosophy-hospitality-resort-v2.webp',
   ]
   const combined = `${home}\n${network}\n${about}`
   assert(new Set(projectImages).size === projectImages.length, 'a project image path is repeated in the Home/About sequence')
   for (const image of projectImages) {
     assert(combined.split(image).length === 2, `project image must be used exactly once: ${image}`)
   }
-  assert(home.includes('/assets/images/about-philosophy-workspace.webp') && home.includes('/assets/images/home-recognition-hospitality-resort.webp') && network.includes('/assets/images/valued-partners-fnb-wide.webp'), 'Home corporate, hospitality or F&B imagery is missing')
-  assert(about.includes('/assets/images/about-story-corporate-people.webp') && about.includes('/assets/images/about-philosophy-architecture-v2.webp'), 'About corporate people or architecture imagery is missing')
+  assert(home.includes('/assets/images/home-sectors-retail-commercial.webp') && home.includes('/assets/images/home-recognition-hospitality-resort.webp') && network.includes('/assets/images/valued-partners-fnb-wide.webp'), 'Home retail, hospitality or F&B imagery is missing')
+  assert(about.includes('/assets/images/about-story-corporate-people.webp') && about.includes('/assets/images/about-philosophy-hospitality-resort-v2.webp'), 'About corporate people or hospitality imagery is missing')
   console.log('feedback sector diversity verification passed')
 }
 
@@ -108,6 +108,8 @@ async function numbering() {
 
 async function sectorCovers() {
   const source = await read('src/portfolio-data.ts')
+  assert(source.includes("image: '/assets/images/sectors/sector-architecture-whatsapp.webp'"), 'the requested Architecture image is not wired to the Projects sector card')
+  await assertAsset('public/assets/images/sectors/sector-architecture-whatsapp.webp')
   const covers = [
     'architecture-hero.webp',
     'projects-corporate.webp',

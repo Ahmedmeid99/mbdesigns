@@ -141,12 +141,12 @@ function AboutPage() {
         </Container>
 
         <Container as="section" className="about-v2-philosophy" fluid aria-labelledby="about-v2-philosophy-title">
-          <div className="about-v2-philosophy-image" data-sector="architecture" data-reveal>
+          <div className="about-v2-philosophy-image" data-sector="hospitality" data-reveal>
             <img
-              src="/assets/images/about-philosophy-architecture-v2.webp"
-              alt="Contemporary stone and glass architecture with layered terraces"
-              width="1127"
-              height="1396"
+              src="/assets/images/about-philosophy-hospitality-resort-v2.webp"
+              alt="Contemporary hospitality resort entrance with landscaped gardens and arriving guests"
+              width="1675"
+              height="939"
               loading="lazy"
               decoding="async"
             />

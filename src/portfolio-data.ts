@@ -38,7 +38,7 @@ export const architectureProjects = [
 
 export const projectCategories = [
   {
-    slug: 'architecture', name: 'ARCHITECTURE', image: '/assets/images/sectors/sector-architecture-bw.webp',
+    slug: 'architecture', name: 'ARCHITECTURE', image: '/assets/images/sectors/sector-architecture-whatsapp.webp',
     detail: {
       hero: '/assets/images/architecture-hero.webp', heroLines: ['ARCHITECTURE', 'THAT BALANCES'],
       subtitle: 'VISION, FUNCTION, AND TIMELESS DESIGN', layout: 'three-standard',
