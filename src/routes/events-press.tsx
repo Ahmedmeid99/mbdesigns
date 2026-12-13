@@ -112,14 +112,6 @@ const events: readonly EventItem[] = [
   },
 ] as const
 
-const pressLogos = [
-  { src: '/assets/images/events/press-logos/press-01.webp', alt: 'Fuzed Magazine' },
-  { src: '/assets/images/events/press-logos/press-02.webp', alt: 'Unplugged' },
-  { src: '/assets/images/events/press-logos/press-03.webp', alt: 'Enigma — The International Arab Magazine' },
-  { src: '/assets/images/events/press-logos/press-04.webp', alt: 'Al Bait Magazine' },
-  { src: '/assets/images/events/press-logos/press-05.webp', alt: 'Cairo Design District' },
-] as const
-
 export const Route = createFileRoute('/events-press')({
   head: () => ({
     meta: [
@@ -244,7 +236,14 @@ function EventsPressPage() {
               </div>
               <div className="press-publications" aria-label="Press publications">
                 {pressPublications.map((publication) => (
-                  <a className={'pageFit' in publication && publication.pageFit === 'contain' ? 'press-publication press-publication--contain' : 'press-publication'} href={`/assets/press/${publication.slug}.pdf`} key={publication.slug} target="_blank" rel="noopener noreferrer" aria-label={`Read ${publication.title}, PDF, ${publication.size}, opens in a new tab`}>
+                  <a
+                    className={`press-publication${'pageFit' in publication && publication.pageFit === 'contain' ? ' press-publication--contain' : ''}${publication.slug === 'cover-feature' ? ' press-publication--cover-feature' : ''}`}
+                    href={`/assets/press/${publication.slug}.pdf`}
+                    key={publication.slug}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={`Read ${publication.title}, PDF, ${publication.size}, opens in a new tab`}
+                  >
                     <div className="press-publication__cover">
                       <div
                         className="press-publication__pages"
@@ -271,15 +270,6 @@ function EventsPressPage() {
                     <span className="press-publication__edition">{publication.edition}</span>
                     <h3>{publication.title}</h3>
                   </a>
-                ))}
-              </div>
-              <div className="press-browser-grid">
-                {pressLogos.map((logo, index) => (
-                  <article key={logo.src} data-reveal style={{ '--delay': `${index * 70}ms` } as React.CSSProperties}>
-                    <span>{String(index + 1).padStart(2, '0')}</span>
-                    <img src={logo.src} alt={logo.alt} width="440" height="160" loading="lazy" decoding="async" />
-                    <small>FEATURED PUBLICATION</small>
-                  </article>
                 ))}
               </div>
             </div>

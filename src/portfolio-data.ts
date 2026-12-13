@@ -38,7 +38,7 @@ export const architectureProjects = [
 
 export const projectCategories = [
   {
-    slug: 'architecture', name: 'ARCHITECTURE', image: '/assets/images/sectors/sector-architecture-whatsapp.webp',
+    slug: 'architecture', name: 'ARCHITECTURE', image: '/assets/images/sectors/sector-architecture-color.webp',
     detail: {
       hero: '/assets/images/architecture-hero.webp', heroLines: ['ARCHITECTURE', 'THAT BALANCES'],
       subtitle: 'VISION, FUNCTION, AND TIMELESS DESIGN', layout: 'three-standard',
@@ -46,7 +46,7 @@ export const projectCategories = [
     },
   },
   {
-    slug: 'corporate', name: 'CORPORATE', image: '/assets/images/sectors/sector-corporate-bw.webp',
+    slug: 'corporate', name: 'CORPORATE', image: '/assets/images/sectors/sector-corporate-color.webp',
     detail: {
       hero: '/assets/images/projects-corporate.webp', heroLines: ['WORK ENVIRONMENTS', 'DESIGNED TO INSPIRE'],
       subtitle: 'PRODUCTIVITY, COLLABORATION, AND INNOVATION', layout: 'three-standard',
@@ -63,7 +63,7 @@ export const projectCategories = [
     },
   },
   {
-    slug: 'retail-and-commercial', name: 'RETAIL & COMMERCIAL', image: '/assets/images/sectors/sector-retail-commercial-bw.webp',
+    slug: 'retail-and-commercial', name: 'RETAIL & COMMERCIAL', image: '/assets/images/sectors/sector-retail-commercial-color.webp',
     detail: {
       hero: '/assets/images/projects-retail.webp', heroLines: ['COMMERCIAL', 'SPACES THAT STRENGTHEN'],
       subtitle: 'BRANDS AND CONNECT WITH CUSTOMERS', layout: 'two-tall',
@@ -80,7 +80,7 @@ export const projectCategories = [
     },
   },
   {
-    slug: 'food-and-beverage', name: 'FOOD & BEVERAGE', image: '/assets/images/sectors/sector-food-beverage-bw.webp',
+    slug: 'food-and-beverage', name: 'FOOD & BEVERAGE', image: '/assets/images/sectors/sector-food-beverage-color.webp',
     detail: {
       hero: '/assets/images/projects-fnb.webp', heroLines: ['THOUGHTFULLY', 'CRAFTED INTERIORS'],
       subtitle: 'THAT ELEVATE EVERY CULINARY EXPERIENCE', layout: 'three-compact',
@@ -97,7 +97,7 @@ export const projectCategories = [
     },
   },
   {
-    slug: 'hospitality', name: 'HOSPITALITY', image: '/assets/images/sectors/sector-hospitality-bw.webp',
+    slug: 'hospitality', name: 'HOSPITALITY', image: '/assets/images/sectors/sector-hospitality-color.webp',
     detail: {
       hero: '/assets/images/projects-hospitality.webp', heroLines: ['RESTFUL STAYS', 'SHAPED BY COMFORT'],
       subtitle: 'CALM, WELCOMING SPACES DESIGNED AROUND THE GUEST EXPERIENCE.', layout: 'two-tall',
@@ -110,7 +110,7 @@ export const projectCategories = [
   },
 
   {
-    slug: 'residential', name: 'RESIDENTIAL', image: '/assets/images/sectors/sector-residential-bw.webp',
+    slug: 'residential', name: 'RESIDENTIAL', image: '/assets/images/sectors/sector-residential-color.webp',
     detail: {
       hero: '/assets/images/projects-residential.webp', heroLines: ['HOMES', 'DESIGNED TO INSPIRE'],
       subtitle: 'COMFORT, ELEGANCE, AND LASTING MEMORIES', layout: 'three-compact',

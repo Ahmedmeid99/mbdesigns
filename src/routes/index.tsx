@@ -16,7 +16,7 @@ export const Route = createFileRoute('/')({
         content: 'MB Designs creates enduring architecture and interior environments across residential, corporate, retail and hospitality sectors.',
       },
     ],
-    links: [{ rel: 'preload', as: 'image', href: '/assets/images/hero.webp' }],
+    links: [{ rel: 'preload', as: 'image', href: '/assets/images/home-hero-client-dec-2026-poster.webp' }],
   }),
   component: HomePage,
 })
@@ -131,6 +131,7 @@ const services = [
 function HomePage() {
   const [ready, setReady] = useState(false)
   const [activeSector, setActiveSector] = useState(0)
+  const [activeService, setActiveService] = useState<number | null>(null)
   const pageRef = useRef<HTMLDivElement>(null)
 
   useEffect(() => {
@@ -183,11 +184,11 @@ function HomePage() {
             loop
             playsInline
             preload="metadata"
-            poster="/assets/images/home-hero-img9135-poster.webp"
+            poster="/assets/images/home-hero-client-dec-2026-poster.webp"
             aria-label="MB Designs architectural project film"
           >
-            <source src="/assets/video/home-hero-img9135-mobile.mp4" type="video/mp4" media="(max-width: 767px)" />
-            <source src="/assets/video/home-hero-img9135.mp4" type="video/mp4" />
+            <source src="/assets/video/home-hero-client-dec-2026-mobile.mp4" type="video/mp4" media="(max-width: 767px)" />
+            <source src="/assets/video/home-hero-client-dec-2026.mp4" type="video/mp4" />
           </video>
           <div className="home-hero-shade" />
           <div className="home-hero-content">
@@ -409,17 +410,49 @@ function HomePage() {
             description="Six integrated services bring design intent, technical rigor, cost control and on-site delivery into one coordinated practice."
             align="start"
           />
+          <figure className="home-services-visual" data-reveal>
+            <img
+              src="/assets/images/home-services-retail-commercial.webp"
+              alt="Contemporary retail and commercial destination with active dining terraces and pedestrian spaces"
+              width="1920"
+              height="804"
+              loading="lazy"
+              decoding="async"
+            />
+          </figure>
           <div className="home-services-grid">
             {services.map((service, index) => (
-              <article className="home-service" data-reveal style={{ '--delay': `${(index % 3) * 60}ms` } as CSSProperties} key={service.name}>
-                <header>
+              <article
+                className={activeService === index ? 'home-service is-active' : 'home-service'}
+                key={service.name}
+                onMouseEnter={() => setActiveService(index)}
+                onMouseLeave={() => setActiveService(null)}
+                onBlur={(event) => {
+                  if (!event.currentTarget.contains(event.relatedTarget as Node | null)) setActiveService(null)
+                }}
+              >
+                <button
+                  className="home-service-trigger"
+                  type="button"
+                  aria-expanded={activeService === index}
+                  aria-controls={`home-service-details-${index}`}
+                  onFocus={() => setActiveService(index)}
+                  onClick={() => setActiveService(index)}
+                >
                   <span>{String(index + 1).padStart(2, '0')}</span>
                   <h3>{service.name}</h3>
-                </header>
-                <p>SCOPE OF SERVICES</p>
-                <ul>
-                  {service.scope.map((item) => <li key={item}>{item}</li>)}
-                </ul>
+                  <span className="home-service-indicator" aria-hidden="true" />
+                </button>
+                <div
+                  className="home-service-details"
+                  id={`home-service-details-${index}`}
+                  aria-hidden={activeService !== index}
+                >
+                  <p>SCOPE OF SERVICES</p>
+                  <ul>
+                    {service.scope.map((item) => <li key={item}>{item}</li>)}
+                  </ul>
+                </div>
               </article>
             ))}
           </div>
