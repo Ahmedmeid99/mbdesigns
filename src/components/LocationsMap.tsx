@@ -119,11 +119,11 @@ export function LocationsMap() {
                 <h3>{active.country}</h3><p>{active.landmark}</p>
               </aside>
             )}
-            <span className="locations-map-caption">MIDDLE EAST · AFRICA · EUROPE</span>
+            <span className="locations-map-caption">AFRICA · MIDDLE EAST · EUROPE</span>
           </div>
         </div>
         <div className="locations-countries" aria-label="Choose a country">
-          {['Middle East', 'Africa', 'Europe'].map(region => (
+          {['Africa', 'Middle East', 'Europe'].map(region => (
             <div className="locations-region" key={region}>
               <h3>{region}</h3>
               <div>

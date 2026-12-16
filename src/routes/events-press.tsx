@@ -1,13 +1,13 @@
 import { createFileRoute } from '@tanstack/react-router'
-import { useEffect, useMemo, useRef, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { Container } from '../components/Container'
 import { ArrowIcon } from '../components/Icon'
 import { EditorialTitle, PageHeroCopy } from '../components/PageHeroCopy'
 import { SectionHeading } from '../components/SectionHeading'
-import { pressPublications } from '../press-publications'
+import { pressHoverScroll, pressPublications } from '../press-publications'
 
 type ImageSource = readonly [string, 'jpg' | 'jpeg' | 'png']
-type EventYear = '2026' | '2025' | '2023' | '2019' | '2018'
+type EventYear = '2026' | '2025' | '2023' | '2022' | '2020' | '2019' | '2018'
 type HubView = 'events' | 'press'
 
 const eventImage = (id: string) => `/assets/images/events/${id}.webp`
@@ -32,10 +32,24 @@ const innerPeace = [
   ['beb217_f607e907b1b1473fb89a6ed49d11a022', 'jpg'], ['beb217_8dce4efe9c2e4dd58c5a96678bdc21ab', 'jpg'],
   ['beb217_2cf12b8cc940476b8272bbbec268fefc', 'jpg'], ['beb217_048fee1417664850b12566769dd6c6d8', 'jpg'],
 ] as const satisfies readonly ImageSource[]
-const glc2019 = [
-  ['beb217_f49bc0542fcf46ccad19f3606e0c9f4e', 'jpg'], ['beb217_1fdf3033938842d0965e7cc48a86343c', 'jpg'],
-  ['beb217_b477cd730c344367873ba2c23d588a40', 'jpg'], ['beb217_c4ca2565ab644d4eae1d2f46003ee645', 'jpg'],
-  ['beb217_1a9efd3b9fb4b77a43c8f619c9bd968', 'jpg'], ['beb217_d7141e4ca5fb4e31b8dedefe93d25c16', 'jpg'],
+const cda2022 = [
+  ['cda-2022-01', 'jpg'], ['cda-2022-02', 'jpg'], ['cda-2022-03', 'jpg'],
+  ['cda-2022-04', 'jpg'], ['cda-2022-05', 'jpg'], ['cda-2022-06', 'jpg'],
+  ['cda-2022-07', 'jpg'], ['cda-2022-08', 'jpg'], ['cda-2022-09', 'jpg'],
+] as const satisfies readonly ImageSource[]
+const guc2020 = [
+  ['guc-2020-01', 'jpg'], ['guc-2020-02', 'jpg'], ['guc-2020-03', 'jpg'],
+  ['guc-2020-04', 'jpg'], ['guc-2020-05', 'jpg'],
+] as const satisfies readonly ImageSource[]
+const tds2019 = [
+  ['tds-2019-01', 'jpg'], ['tds-2019-02', 'jpg'], ['tds-2019-03', 'jpg'],
+  ['tds-2019-04', 'jpg'], ['tds-2019-05', 'jpg'], ['tds-2019-06', 'jpg'],
+  ['tds-2019-07', 'jpg'], ['tds-2019-08', 'jpg'], ['tds-2019-09', 'jpg'],
+  ['tds-2019-10', 'jpg'], ['tds-2019-11', 'jpg'],
+] as const satisfies readonly ImageSource[]
+const cda2019 = [
+  ['cda-2019-01', 'jpg'], ['cda-2019-02', 'jpg'], ['cda-2019-03', 'jpg'], ['cda-2019-04', 'jpg'],
+  ['cda-2019-05', 'jpg'], ['cda-2019-06', 'jpg'], ['cda-2019-07', 'jpg'],
 ] as const satisfies readonly ImageSource[]
 const insights2025 = [
   ['beb217_bc1e547ecb9e48e683764c8eb0c4e9b7', 'jpeg'], ['beb217_d980de241ea449719879e8bdcb7a2bfb', 'jpg'],
@@ -50,6 +64,11 @@ const meuble2018 = [
   ['beb217_73b7d050bcf342368c7d5eb232917367', 'jpg'], ['beb217_b52d632fc11d440b95e82f435911df6e', 'jpg'],
   ['beb217_bb1a8727df6742c1886cc6398a715cfd', 'jpg'], ['beb217_c402dd330eec4d989d695fc5eb606fee', 'jpg'],
   ['beb217_54d3e89259b247c7aeb9841e3074b540', 'jpg'], ['beb217_55166f4de8654d2c901bebcc1d171414', 'jpg'],
+] as const satisfies readonly ImageSource[]
+const cda2018 = [
+  ['cda-2018-01', 'jpg'], ['cda-2018-02', 'jpg'], ['cda-2018-03', 'jpg'],
+  ['cda-2018-04', 'jpg'], ['cda-2018-05', 'jpg'], ['cda-2018-06', 'jpg'],
+  ['cda-2018-07', 'jpg'], ['cda-2018-08', 'jpg'], ['cda-2018-09', 'jpg'],
 ] as const satisfies readonly ImageSource[]
 const glc2018 = [
   ['beb217_78ef498d6b034b96a55e23bb2abbdc61', 'jpg'], ['beb217_0ae48e9f3a4945fea007bd4d7321b4cd', 'jpg'],
@@ -72,10 +91,10 @@ const events: readonly EventItem[] = [
     id: 'sense-of-arrival', year: '2026', title: 'A SENSE OF ARRIVAL', partner: 'TDS · MB DESIGNS × MEUBLE EL CHARK',
     kicker: 'HOSPITALITY AS A LIVED EXPERIENCE',
     summary: 'A boutique-hotel journey where rich materiality, refined furniture and architectural simplicity create a memorable feeling of welcome and belonging.',
-    cover: reality2026[0], gallery: [...design2026, ...reality2026],
+    cover: reality2026[2], gallery: [...design2026, ...reality2026],
   },
   {
-    id: 'creative-insights', year: '2025', title: 'CREATIVE INSIGHTS TALK', partner: 'MB DESIGNS',
+    id: 'creative-insights', year: '2025', title: 'CREATIVE INSIGHTS TALK', partner: 'CDW · MB DESIGNS × D FORM',
     kicker: 'CONVERSATIONS THAT SHAPE DESIGN',
     summary: 'A focused gathering for exchanging ideas, sharing creative practice and opening new conversations around architecture and interior design.',
     cover: insights2025[0], gallery: insights2025,
@@ -87,25 +106,43 @@ const events: readonly EventItem[] = [
     cover: innerPeace[0], gallery: innerPeace,
   },
   {
-    id: 'tds-glc-2019', year: '2019', title: 'TDS × GLC', partner: 'MB DESIGNS × GLC',
-    kicker: 'DESIGN EVOLUTION',
-    summary: 'An open exhibition environment that balances black metal framework with warm timber, soft upholstery and social spaces.',
-    cover: glc2019[0], gallery: glc2019,
+    id: 'cda-2022', year: '2022', title: 'CDA 2022', partner: 'MB DESIGNS × CDA',
+    kicker: 'PAST AND PRESENT',
+    summary: 'A curated interior installation that brings memory and modern expression together through art, sculptural furniture, classical detailing and a vivid contemporary palette.',
+    cover: cda2022[7], gallery: cda2022,
   },
   {
-    id: 'meuble-2019', year: '2019', title: 'TIMELESS EXPRESSION', partner: 'MB DESIGNS × MEUBLE EL CHARK',
+    id: 'guc-2020', year: '2020', title: 'GUC 2020', partner: 'MB DESIGNS × GUC',
+    kicker: 'DESIGN PRACTICE IN CONVERSATION',
+    summary: 'A university talk and panel gathering students, educators and practicing designers for an open exchange on creative thinking and the realities of professional design practice.',
+    cover: guc2020[0], gallery: guc2020,
+  },
+  {
+    id: 'tds-2019', year: '2019', title: 'TDS 2019', partner: 'MB DESIGNS × THE DESIGN SHOW',
+    kicker: 'DESIGN IN PRACTICE',
+    summary: 'A live talk and workshop connecting designers and emerging creatives through practical insight, open discussion, sketching and a shared belief in the value of design.',
+    cover: tds2019[0], gallery: tds2019,
+  },
+  {
+    id: 'cda-2019', year: '2019', title: 'CDA 2019', partner: 'MB DESIGNS × CDA',
+    kicker: 'TREND / STYLE VS. CUSTOMIZED',
+    summary: 'A focused design discussion exploring the relationship between trends, personal style and customized creative expression.',
+    cover: cda2019[6], gallery: cda2019,
+  },
+  {
+    id: 'meuble-2019', year: '2019', title: 'TIMELESS EXPRESSION', partner: 'MB DESIGNS × CDW',
     kicker: 'THREE DISTINCT BOOTH EXPERIENCES',
     summary: 'Classic proportion, bold geometry and sculptural furniture come together across three complementary exhibition concepts.',
-    cover: meuble2019[0], gallery: meuble2019,
+    cover: meuble2019[0], gallery: [...meuble2019, ...meuble2018],
   },
   {
-    id: 'meuble-2018', year: '2018', title: 'DESIGN IS SIMPLE', partner: 'MB DESIGNS × MEUBLE EL CHARK',
-    kicker: 'THE FAMILIAR, REIMAGINED',
-    summary: 'An ordinary object becomes architecture through creativity, craftsmanship, function and unexpected expression.',
-    cover: meuble2018[0], gallery: meuble2018,
+    id: 'cda-2018', year: '2018', title: 'CDA 2018', partner: 'MB DESIGNS × CDA',
+    kicker: 'DESIGN, A DAILY PHENOMENON',
+    summary: 'A Cairo Design Award showcase and talk exploring how design surrounds everyday life through the products we use and the spaces we inhabit.',
+    cover: cda2018[7], gallery: cda2018,
   },
   {
-    id: 'glc-2018', year: '2018', title: 'COLOR IN MOTION', partner: 'MB DESIGNS × GLC PAINTS',
+    id: 'glc-2018', year: '2018', title: 'COLOR IN MOTION', partner: 'MOHAMED BADR × GLC',
     kicker: 'A PLAYFUL ARCHITECTURAL LANGUAGE',
     summary: 'Everyday forms become a vivid spatial experience celebrating color, movement and the role of design in daily life.',
     cover: glc2018[0], gallery: glc2018,
@@ -126,10 +163,8 @@ export const Route = createFileRoute('/events-press')({
 function EventsPressPage() {
   const [ready, setReady] = useState(false)
   const [view, setView] = useState<HubView>('events')
-  const [year, setYear] = useState<'ALL' | EventYear>('ALL')
   const [selected, setSelected] = useState<EventItem | null>(null)
   const pageRef = useRef<HTMLDivElement>(null)
-  const filteredEvents = useMemo(() => year === 'ALL' ? events : events.filter((item) => item.year === year), [year])
 
   useEffect(() => {
     const timer = window.setTimeout(() => setReady(true), 80)
@@ -143,7 +178,7 @@ function EventsPressPage() {
     }), { rootMargin: '0px 0px -7% 0px', threshold: 0.06 })
     root.querySelectorAll('[data-reveal]').forEach((item) => observer.observe(item))
     return () => { window.clearTimeout(timer); observer.disconnect() }
-  }, [view, year])
+  }, [view])
 
   useEffect(() => {
     if (!selected) return
@@ -200,15 +235,8 @@ function EventsPressPage() {
 
           {view === 'events' ? (
             <div role="tabpanel" className="events-panel">
-              <div className="events-year-filter" aria-label="Filter events by year">
-                {(['ALL', '2026', '2025', '2023', '2019', '2018'] as const).map((filterYear) => (
-                  <button type="button" key={filterYear} className={year === filterYear ? 'is-active' : ''} onClick={() => setYear(filterYear)}>
-                    {filterYear}
-                  </button>
-                ))}
-              </div>
               <div className="event-card-grid">
-                {filteredEvents.map((item, index) => (
+                {events.map((item, index) => (
                   <article className="event-browser-card" data-reveal key={item.id} style={{ '--delay': `${index * 70}ms` } as React.CSSProperties}>
                     <button type="button" onClick={() => setSelected(item)} aria-label={`View ${item.title}, ${item.year}`}>
                       <img src={image(item.cover)} alt={`${item.title} event`} width="900" height="1120" loading="lazy" decoding="async" />
@@ -237,7 +265,7 @@ function EventsPressPage() {
               <div className="press-publications" aria-label="Press publications">
                 {pressPublications.map((publication) => (
                   <a
-                    className={`press-publication${'pageFit' in publication && publication.pageFit === 'contain' ? ' press-publication--contain' : ''}${publication.slug === 'cover-feature' ? ' press-publication--cover-feature' : ''}`}
+                    className={`press-publication${publication.slug === 'cover-feature' ? ' press-publication--cover-feature' : ''}`}
                     href={`/assets/press/${publication.slug}.pdf`}
                     key={publication.slug}
                     target="_blank"
@@ -251,12 +279,12 @@ function EventsPressPage() {
                           height: `${publication.pageCount * 100}%`,
                           '--page-height': `${100 / publication.pageCount}%`,
                           '--scroll-distance': `${((publication.pageCount - 1) / publication.pageCount) * 100}%`,
-                          '--scroll-duration': `${Math.max(3, publication.pageCount * 1.65)}s`,
+                          '--scroll-duration': `${'scrollDuration' in publication ? publication.scrollDuration : Math.max(pressHoverScroll.minimumSeconds, publication.pageCount * pressHoverScroll.secondsPerPage)}s`,
                         } as React.CSSProperties}
                       >
                         {Array.from({ length: publication.pageCount }, (_, pageIndex) => (
                           <img
-                            src={`/assets/press/previews/${publication.slug}-${pageIndex + 1}.webp`}
+                            src={`/assets/press/previews/${'previewSlug' in publication ? publication.previewSlug : publication.slug}-${pageIndex + 1}.webp`}
                             alt={pageIndex === 0 ? `${publication.title} first page` : ''}
                             width="640"
                             height="853"
@@ -285,7 +313,7 @@ function EventDialog({ event, onClose }: { event: EventItem; onClose: () => void
   return (
     <div className="event-dialog" role="dialog" aria-modal="true" aria-labelledby="event-dialog-title" onMouseDown={(click) => { if (click.target === click.currentTarget) onClose() }}>
       <div className="event-dialog-shell">
-        <button className="event-dialog-close" type="button" onClick={onClose} autoFocus aria-label="Close event details">CLOSE <span>×</span></button>
+        <button className="event-dialog-close" type="button" onClick={onClose} autoFocus aria-label="Close event details"><span aria-hidden="true">×</span></button>
         <header>
           <div><span>{event.year}</span><small>{event.partner}</small></div>
           <h2 id="event-dialog-title">{event.title}</h2>
