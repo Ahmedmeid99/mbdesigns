@@ -480,8 +480,8 @@ function EditorialAward({ entry, reverse = false, onOpen }: { entry: AwardEntry;
     <article className={`editorial-award${reverse ? ' editorial-award--reverse' : ''}`} aria-labelledby={headingId} data-reveal>
       <div className="editorial-copy">
         <div className="editorial-title"><h3 id={headingId}>{entry.name}</h3></div>
-        {entry.category && <h4>{entry.category}</h4>}
         {projectLocation && <p className="award-project-location">{projectLocation}</p>}
+        {entry.category && <h4>{entry.category}</h4>}
         {entry.copy.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
       </div>
       <button className="award-focus-trigger award-focus-trigger--editorial" type="button" aria-label={`Open ${entry.name} award image`} onClick={(event) => onOpen(event.currentTarget)}>

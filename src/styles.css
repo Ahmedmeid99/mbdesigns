@@ -2090,7 +2090,7 @@ video {
 }
 
 .editorial-copy h4 {
-  margin: var(--space-6) 0 var(--space-4);
+  margin: var(--space-3) 0 var(--space-4);
   color: var(--color-ink-strong);
   font-size: var(--font-size-small);
   font-weight: 700;
@@ -2103,6 +2103,10 @@ video {
   margin: 0 0 var(--space-5);
   font-size: var(--font-size-small);
   line-height: var(--line-height-body);
+}
+
+.awards-site .editorial-copy p:not(.award-project-location) {
+  margin-bottom: var(--space-3);
 }
 
 .editorial-title + p {
@@ -6639,7 +6643,7 @@ video {
 
 .about-v2-direction-grid h3 {
   max-width: 15ch;
-  margin: var(--space-7) 0 var(--space-5);
+  margin: var(--space-7) 0 var(--space-3);
   font-size: clamp(1.65rem, 2.6vw, 3.1rem);
   font-weight: 600;
   line-height: .98;
@@ -7925,6 +7929,7 @@ body :is(.about-v2-story, .about-v2-direction, .certificate-section, .award-edit
 .awards-site p { font-family: Arial, Helvetica, sans-serif; font-weight: 400; }
 .awards-site p strong, .awards-site p b { font-weight: 400; }
 .awards-site .award-project-location { font-family: var(--font-body); font-weight: 500; font-size: .8rem; line-height: 1.4; margin-block: .25rem .85rem; color: var(--color-ink-muted); }
+.awards-site .editorial-title + .award-project-location { margin-top: .5rem; }
 .single-project-intro { grid-template-columns: 1fr; }
 .single-project-intro > div > .single-project-facts { max-width: 85ch; font-family: Arial, Helvetica, sans-serif; font-size: .8rem; font-weight: 400; line-height: 1.65; letter-spacing: 0; }
 .single-project-facts-label { font-family: var(--font-body); font-weight: 700; }
@@ -7966,9 +7971,9 @@ body :is(.about-v2-story, .about-v2-direction, .certificate-section, .award-edit
 @media (max-width: 600px) {
   .locations-countries { grid-template-columns: minmax(0, 1fr); gap: 1.25rem; }
   .locations-region:first-child { grid-column: auto; }
-  .locations-region h3 { margin-bottom: .35rem; }
-  .locations-region > div { gap: .15rem .35rem; }
-  .locations-region button { max-width: 100%; font-size: .8rem; padding-inline: .5rem; }
+  .locations-region h3 { margin-bottom: 0; }
+  .locations-region > div { gap: .15rem 1rem; }
+  .locations-region button { max-width: 100%; font-size: .8rem; padding-inline: 0; }
 }
 .single-project-site .site-page-hero__copy .single-project-hero-facts { max-width: 85ch; font-size: .8rem; line-height: 1.65; color: #fff; }
 .single-project-hero-facts .single-project-facts-label { color: inherit; }

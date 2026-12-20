@@ -184,7 +184,7 @@ function AboutPage() {
               <span>01 / MISSION</span>
               <h3 id="about-v2-mission-title">CREATE MEANINGFUL SPACES</h3>
               <p>
-                Our mission is to elevate human experience through thoughtful architecture, timeless interiors and uncompromising quality—transforming vision into lasting value for clients and communities.
+                Our mission is to elevate human experience through thoughtful architecture, timeless interiors and uncompromising quality, transforming vision into lasting value for clients and communities.
               </p>
               <Link className="home-text-link" to="/projects">
                 <span>VIEW PROJECTS</span>
@@ -195,7 +195,7 @@ function AboutPage() {
               <span>02 / VISION</span>
               <h3 id="about-v2-vision-title">SHAPE HOW PEOPLE EXPERIENCE SPACE</h3>
               <p>
-                Our vision is to advance architecture and interior design through innovation, creativity and purpose—setting a higher standard for how people live, work and connect.
+                Our vision is to advance architecture and interior design through innovation, creativity and purpose, setting a higher standard for how people live, work and connect.
               </p>
               <Link className="home-text-link" to="/team">
                 <span>MEET THE TEAM</span>
