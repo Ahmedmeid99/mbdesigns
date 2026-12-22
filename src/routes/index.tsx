@@ -6,9 +6,13 @@ import { Container } from '../components/Container'
 import { SectionHeading } from '../components/SectionHeading'
 import { LocationsMap } from '../components/LocationsMap'
 import { HomeNetwork } from '../components/HomeNetwork'
+import { getCMSHome } from '../functions/cms-content'
+import { resolveHomeHeroAsset } from '../home-hero-media'
 
 export const Route = createFileRoute('/')({
-  head: () => ({
+  loader: () => getCMSHome(),
+  staleTime: 0,
+  head: ({ loaderData }) => ({
     meta: [
       { title: 'MB Designs | Architecture & Interior Design' },
       {
@@ -16,7 +20,7 @@ export const Route = createFileRoute('/')({
         content: 'MB Designs creates enduring architecture and interior environments across residential, corporate, retail and hospitality sectors.',
       },
     ],
-    links: [{ rel: 'preload', as: 'image', href: '/assets/images/home-hero-client-dec-2026-poster.webp' }],
+    links: [{ rel: 'preload', as: 'image', href: resolveHomeHeroAsset('poster', loaderData?.hero.poster) }],
   }),
   component: HomePage,
 })
@@ -32,7 +36,7 @@ const sectors = [
 
 // 49 unique logo crops from the reference site's “Our Valued Partners” section.
 // Sector order follows the portfolio story: hospitality, residential, retail/commercial, then dining.
-const partnerOrder = [
+export const partnerOrder = [
   // Hospitality
   ['partner-29', 'Courtyard by Marriott'],
   ['partner-27', 'ALL - Accor Live Limitless'],
@@ -101,7 +105,7 @@ const clientLogoRows = [
   clientLogos.slice(clientLogoRowBreak),
 ]
 
-const services = [
+export const services = [
   {
     name: 'ARCHITECTURE',
     scope: ['Pre-Design Concept', 'Schematic Design', '3D Modelling', 'Design Development', 'Construction Documentation'],
@@ -128,7 +132,45 @@ const services = [
   },
 ] as const
 
+const defaultHomeHero = {
+  eyebrow: '',
+  titleLineOne: 'ARCHITECTURE &',
+  titleLineTwo: 'INTERIOR DESIGN',
+  titleLineThree: 'THAT',
+  titleEmphasis: 'INSPIRES',
+  lead: 'Award-winning environments shaped by context, precision and more than three decades of design practice.',
+  primaryLabel: 'EXPLORE PROJECTS',
+  primaryURL: '/projects',
+  secondaryLabel: 'OUR SERVICES',
+  secondaryURL: '/#services',
+}
+
 function HomePage() {
+  const cms = Route.useLoaderData()
+  const hero = {
+    eyebrow: cms?.hero.eyebrow || defaultHomeHero.eyebrow,
+    titleLineOne: cms?.hero.titleLineOne || defaultHomeHero.titleLineOne,
+    titleLineTwo: cms?.hero.titleLineTwo || defaultHomeHero.titleLineTwo,
+    titleLineThree: cms?.hero.titleLineThree || defaultHomeHero.titleLineThree,
+    titleEmphasis: cms?.hero.titleEmphasis || defaultHomeHero.titleEmphasis,
+    lead: cms?.hero.lead || defaultHomeHero.lead,
+    primaryLabel: cms?.hero.primaryLabel || defaultHomeHero.primaryLabel,
+    primaryURL: cms?.hero.primaryURL || defaultHomeHero.primaryURL,
+    secondaryLabel: !cms?.hero.secondaryLabel || cms.hero.secondaryLabel === 'MEET THE STUDIO'
+      ? defaultHomeHero.secondaryLabel
+      : cms.hero.secondaryLabel,
+    secondaryURL: !cms?.hero.secondaryURL || cms.hero.secondaryURL === '/team'
+      ? defaultHomeHero.secondaryURL
+      : cms.hero.secondaryURL,
+    desktopVideo: resolveHomeHeroAsset('desktopVideo', cms?.hero.desktopVideo),
+    mobileVideo: resolveHomeHeroAsset('mobileVideo', cms?.hero.mobileVideo),
+    poster: resolveHomeHeroAsset('poster', cms?.hero.poster),
+  }
+  const pageServices = cms?.services ?? services
+  const cmsLogos = cms?.partners.map((partner) => [partner.image, partner.name] as const)
+  const pageClientLogoRows = cmsLogos?.length
+    ? [cmsLogos.slice(0, Math.ceil(cmsLogos.length / 2)), cmsLogos.slice(Math.ceil(cmsLogos.length / 2))]
+    : clientLogoRows
   const [ready, setReady] = useState(false)
   const [activeSector, setActiveSector] = useState(0)
   const [activeService, setActiveService] = useState<number | null>(null)
@@ -184,27 +226,26 @@ function HomePage() {
             loop
             playsInline
             preload="metadata"
-            poster="/assets/images/home-hero-client-dec-2026-poster.webp"
+            poster={hero.poster}
             aria-label="MB Designs architectural project film"
           >
-            <source src="/assets/video/home-hero-client-dec-2026-mobile.mp4" type="video/mp4" media="(max-width: 767px)" />
-            <source src="/assets/video/home-hero-client-dec-2026.mp4" type="video/mp4" />
+            <source src={hero.mobileVideo} type="video/mp4" media="(max-width: 767px)" />
+            <source src={hero.desktopVideo} type="video/mp4" />
           </video>
           <div className="home-hero-shade" />
           <div className="home-hero-content">
+            {hero.eyebrow && <p className="home-hero-eyebrow">{hero.eyebrow}</p>}
             <h1 id="home-hero-title" className="display-title">
-              ARCHITECTURE &<br /> INTERIOR DESIGN<br /> THAT <em>INSPIRES</em>
+              {hero.titleLineOne}<br /> {hero.titleLineTwo}<br /> {hero.titleLineThree} <em>{hero.titleEmphasis}</em>
             </h1>
-            <p className="home-hero-lead">
-              Award-winning environments shaped by context, precision and more than three decades of design practice.
-            </p>
+            <p className="home-hero-lead">{hero.lead}</p>
             <div className="home-hero-actions">
-              <Link className="home-action home-action--solid" to="/projects">
-                <span>EXPLORE PROJECTS</span>
+              <Link className="home-action home-action--solid" to={hero.primaryURL as '/projects'}>
+                <span>{hero.primaryLabel}</span>
                 <ArrowIcon />
               </Link>
-              <Link className="home-action home-action--ghost" to="/team">
-                <span>MEET THE STUDIO</span>
+              <Link className="home-action home-action--ghost" to={hero.secondaryURL as '/team'}>
+                <span>{hero.secondaryLabel}</span>
                 <ArrowIcon />
               </Link>
             </div>
@@ -372,7 +413,7 @@ function HomePage() {
             />
           </Container>
           <div className="home-client-marquees" data-reveal>
-            {clientLogoRows.map((logos, rowIndex) => (
+            {pageClientLogoRows.map((logos, rowIndex) => (
               <div
                 className={`home-client-marquee${rowIndex === 1 ? ' is-reverse' : ''}`}
                 tabIndex={0}
@@ -385,7 +426,7 @@ function HomePage() {
                       {logos.map(([id, alt]) => (
                         <div className="home-client-logo" data-logo={id} key={`${rowIndex}-${sequenceIndex}-${id}`}>
                           <img
-                            src={`/assets/partners/${id}.webp`}
+                            src={id.startsWith('/') ? id : `/assets/partners/${id}.webp`}
                             alt={sequenceIndex === 0 ? alt : ''}
                             width="180"
                             height="86"
@@ -421,7 +462,7 @@ function HomePage() {
             />
           </figure>
           <div className="home-services-grid">
-            {services.map((service, index) => (
+            {pageServices.map((service, index) => (
               <article
                 className={activeService === index ? 'home-service is-active' : 'home-service'}
                 key={service.name}

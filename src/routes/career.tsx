@@ -4,9 +4,16 @@ import { ArrowIcon } from '../components/Icon'
 import { Container } from '../components/Container'
 import { PageHeroCopy } from '../components/PageHeroCopy'
 import { SectionHeading } from '../components/SectionHeading'
+import { getCMSCareers } from '../functions/cms-content'
 
 const heroImage = '/assets/images/career/beb217_eb9741a51a4847268ed2c29d1b15a25c.webp'
 const careersEmail = 'info@mbdesigns.design'
+
+export const careerOpportunities = [
+  { title: 'CAREER', type: 'career', subtitle: 'BUILD YOUR CAREER WITH MB DESIGNS', copy: 'Interested in joining our multidisciplinary team? Email your CV, portfolio link and the role or discipline you are interested in.', action: 'APPLY BY EMAIL', email: careersEmail, requirements: ['PORTFOLIO LINK', 'CV ATTACHMENT'] },
+  { title: 'SUPPLIERS', type: 'supplier', subtitle: 'WORK WITH MB DESIGNS', copy: 'Interested in joining our trusted supplier network? Email your company profile, portfolio or catalogue link and relevant project or product photography.', action: 'SEND YOUR PROFILE', email: careersEmail, requirements: ['COMPANY PORTFOLIO OR CATALOGUE LINK', 'COMPANY PROFILE ATTACHMENT'] },
+  { title: 'INTERNSHIP', type: 'internship', subtitle: 'START YOUR INTERNSHIP WITH MB DESIGNS', copy: 'Interested in gaining hands-on experience with MB Designs? Email your CV, portfolio link and a short introduction for our team to review.', action: 'APPLY BY EMAIL', email: careersEmail, requirements: ['PORTFOLIO LINK', 'CV ATTACHMENT'] },
+] as const
 
 const careerEmailHref = (jobTitle: string, requirements: readonly string[]) => {
   const body = [
@@ -24,6 +31,8 @@ const careerEmailHref = (jobTitle: string, requirements: readonly string[]) => {
 }
 
 export const Route = createFileRoute('/career')({
+  loader: () => getCMSCareers(),
+  staleTime: 0,
   head: () => ({
     meta: [
       { title: 'Career | MB Designs' },
@@ -35,6 +44,7 @@ export const Route = createFileRoute('/career')({
 })
 
 function CareerPage() {
+  const opportunities = Route.useLoaderData() ?? careerOpportunities
   const rootRef = useRef<HTMLDivElement>(null)
   const [ready, setReady] = useState(false)
 
@@ -106,33 +116,18 @@ function CareerPage() {
             align="start"
           />
           <div className="career-opportunity-list">
-            <Opportunity
-              index="01"
-              title="CAREER"
-              subtitle="BUILD YOUR CAREER WITH MB DESIGNS"
-              copy="Interested in joining our multidisciplinary team? Email your CV, portfolio link and the role or discipline you are interested in."
-              action="APPLY BY EMAIL"
-              emailSubject="CAREER APPLICATION"
-              requirements={['PORTFOLIO LINK', 'CV ATTACHMENT']}
-            />
-            <Opportunity
-              index="02"
-              title="SUPPLIERS"
-              subtitle="WORK WITH MB DESIGNS"
-              copy="Interested in joining our trusted supplier network? Email your company profile, portfolio or catalogue link and relevant project or product photography."
-              action="SEND YOUR PROFILE"
-              emailSubject="SUPPLIERS"
-              requirements={['COMPANY PORTFOLIO OR CATALOGUE LINK', 'COMPANY PROFILE ATTACHMENT']}
-            />
-            <Opportunity
-              index="03"
-              title="INTERNSHIP"
-              subtitle="START YOUR INTERNSHIP WITH MB DESIGNS"
-              copy="Interested in gaining hands-on experience with MB Designs? Email your CV, portfolio link and a short introduction for our team to review."
-              action="APPLY BY EMAIL"
-              emailSubject="INTERNSHIP APPLICATION"
-              requirements={['PORTFOLIO LINK', 'CV ATTACHMENT']}
-            />
+            {opportunities.map((opportunity, index) => (
+              <Opportunity
+                key={`${opportunity.type}-${opportunity.title}`}
+                index={String(index + 1).padStart(2, '0')}
+                title={opportunity.title}
+                subtitle={'subtitle' in opportunity ? opportunity.subtitle : opportunity.title}
+                copy={opportunity.copy}
+                action={'action' in opportunity ? opportunity.action : 'APPLY BY EMAIL'}
+                emailSubject={opportunity.title}
+                requirements={opportunity.requirements}
+              />
+            ))}
           </div>
         </Container>
       </main>

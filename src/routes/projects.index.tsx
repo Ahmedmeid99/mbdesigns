@@ -4,8 +4,11 @@ import { Container } from '../components/Container'
 import { PageHeroCopy } from '../components/PageHeroCopy'
 import { SectionHeading } from '../components/SectionHeading'
 import { projectCategories } from '../portfolio-data'
+import { getCMSProjects } from '../functions/cms-content'
 
 export const Route = createFileRoute('/projects/')({
+  loader: () => getCMSProjects(),
+  staleTime: 0,
   head: () => ({
     meta: [
       { title: 'Projects | MB Designs' },
@@ -17,7 +20,17 @@ export const Route = createFileRoute('/projects/')({
 })
 
 function ProjectsPage() {
+  const categories = [...(Route.useLoaderData() ?? projectCategories)]
+  const retailIndex = categories.findIndex(({ slug }) => slug === 'retail-and-commercial')
+  const residentialIndex = categories.findIndex(({ slug }) => slug === 'residential')
+  if (retailIndex >= 0 && retailIndex < residentialIndex) {
+    const retail = categories[retailIndex]
+    categories[retailIndex] = categories[residentialIndex]
+    categories[residentialIndex] = retail
+  }
+
   const [ready, setReady] = useState(false)
+  const [pressedCategory, setPressedCategory] = useState<string | null>(null)
   const pageRef = useRef<HTMLDivElement>(null)
 
   useEffect(() => {
@@ -68,24 +81,59 @@ function ProjectsPage() {
             align="start"
           />
           <div className="projects-category-grid">
-            {projectCategories.map((category, index) => (
-              <Link
+            {categories.map((category, index) => {
+              const monochromeImage = category.slug === 'hospitality' || category.slug === 'residential'
+                ? `/assets/images/sectors/sector-${category.slug}-bw.webp`
+                : null
+              return (
+                <Link
                 className="project-category"
                 to="/projects/$category"
                 params={{ category: category.slug }}
                 key={category.slug}
+                data-category={category.slug}
+                data-touch-pressed={pressedCategory === category.slug ? 'true' : undefined}
                 data-reveal
+                onPointerDown={(event) => {
+                  if (event.isPrimary && (event.pointerType === 'touch' || event.pointerType === 'pen')) {
+                    setPressedCategory(category.slug)
+                  }
+                }}
+                onPointerUp={() => setPressedCategory(null)}
+                onPointerCancel={() => setPressedCategory(null)}
+                onPointerLeave={() => setPressedCategory(null)}
                 aria-label={`Explore ${category.name}, ${category.detail.projects.length} projects`}
                 style={{ '--delay': `${(index % 3) * 70}ms` } as React.CSSProperties}
               >
-                <div className="project-category-image">
-                  <img src={category.image} alt={`${category.name} projects`} width="1360" height="832" loading={index < 2 ? 'eager' : 'lazy'} decoding="async" />
+                <div className={`project-category-image${monochromeImage ? ' project-category-image--dual' : ''}`}>
+                  <img
+                    className="project-category-image__mono"
+                    src={monochromeImage || category.image}
+                    alt={`${category.name} projects`}
+                    width="1360"
+                    height="832"
+                    loading={index < 2 ? 'eager' : 'lazy'}
+                    decoding="async"
+                  />
+                  {monochromeImage ? (
+                    <img
+                      className="project-category-image__color"
+                      src={category.image}
+                      alt=""
+                      width="1360"
+                      height="832"
+                      loading="lazy"
+                      decoding="async"
+                      aria-hidden="true"
+                    />
+                  ) : null}
                 </div>
                 <div className="project-category-meta">
                   <h3>{category.name}</h3>
                 </div>
-              </Link>
-            ))}
+                </Link>
+              )
+            })}
           </div>
         </Container>
       </main>

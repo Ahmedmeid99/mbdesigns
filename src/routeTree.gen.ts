@@ -10,6 +10,7 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as PayloadRouteImport } from './routes/_payload'
 import { Route as AboutRouteImport } from './routes/about'
 import { Route as AwardsRouteImport } from './routes/awards'
 import { Route as CareerRouteImport } from './routes/career'
@@ -18,12 +19,19 @@ import { Route as ProjectsRouteImport } from './routes/projects'
 import { Route as TeamRouteImport } from './routes/team'
 import { Route as ProjectsIndexRouteImport } from './routes/projects.index'
 import { Route as ProjectsCategoryRouteImport } from './routes/projects.$category'
+import { Route as PayloadAdminIndexRouteImport } from './routes/_payload/admin.index'
+import { Route as PayloadAdminSplatRouteImport } from './routes/_payload/admin.$'
+import { Route as PayloadApiSplatRouteImport } from './routes/_payload/api.$'
 import { Route as ProjectsCategoryIndexRouteImport } from './routes/projects.$category.index'
 import { Route as ProjectsCategoryProjectRouteImport } from './routes/projects.$category.$project'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PayloadRoute = PayloadRouteImport.update({
+  id: '/_payload',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AboutRoute = AboutRouteImport.update({
@@ -66,6 +74,21 @@ const ProjectsCategoryRoute = ProjectsCategoryRouteImport.update({
   path: '/$category',
   getParentRoute: () => ProjectsRoute,
 } as any)
+const PayloadAdminIndexRoute = PayloadAdminIndexRouteImport.update({
+  id: '/admin/',
+  path: '/admin/',
+  getParentRoute: () => PayloadRoute,
+} as any)
+const PayloadAdminSplatRoute = PayloadAdminSplatRouteImport.update({
+  id: '/admin/$',
+  path: '/admin/$',
+  getParentRoute: () => PayloadRoute,
+} as any)
+const PayloadApiSplatRoute = PayloadApiSplatRouteImport.update({
+  id: '/api/$',
+  path: '/api/$',
+  getParentRoute: () => PayloadRoute,
+} as any)
 const ProjectsCategoryIndexRoute = ProjectsCategoryIndexRouteImport.update({
   id: '/',
   path: '/',
@@ -87,7 +110,10 @@ export interface FileRoutesByFullPath {
   '/team': typeof TeamRoute
   '/projects/$category': typeof ProjectsCategoryRouteWithChildren
   '/projects/': typeof ProjectsIndexRoute
+  '/admin/$': typeof PayloadAdminSplatRoute
+  '/api/$': typeof PayloadApiSplatRoute
   '/projects/$category/$project': typeof ProjectsCategoryProjectRoute
+  '/admin/': typeof PayloadAdminIndexRoute
   '/projects/$category/': typeof ProjectsCategoryIndexRoute
 }
 export interface FileRoutesByTo {
@@ -98,12 +124,16 @@ export interface FileRoutesByTo {
   '/events-press': typeof EventsPressRoute
   '/team': typeof TeamRoute
   '/projects': typeof ProjectsIndexRoute
+  '/admin/$': typeof PayloadAdminSplatRoute
+  '/api/$': typeof PayloadApiSplatRoute
   '/projects/$category/$project': typeof ProjectsCategoryProjectRoute
+  '/admin': typeof PayloadAdminIndexRoute
   '/projects/$category': typeof ProjectsCategoryIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/_payload': typeof PayloadRouteWithChildren
   '/about': typeof AboutRoute
   '/awards': typeof AwardsRoute
   '/career': typeof CareerRoute
@@ -112,7 +142,10 @@ export interface FileRoutesById {
   '/team': typeof TeamRoute
   '/projects/$category': typeof ProjectsCategoryRouteWithChildren
   '/projects/': typeof ProjectsIndexRoute
+  '/_payload/admin/$': typeof PayloadAdminSplatRoute
+  '/_payload/api/$': typeof PayloadApiSplatRoute
   '/projects/$category/$project': typeof ProjectsCategoryProjectRoute
+  '/_payload/admin/': typeof PayloadAdminIndexRoute
   '/projects/$category/': typeof ProjectsCategoryIndexRoute
 }
 export interface FileRouteTypes {
@@ -127,7 +160,10 @@ export interface FileRouteTypes {
     | '/team'
     | '/projects/$category'
     | '/projects/'
+    | '/admin/$'
+    | '/api/$'
     | '/projects/$category/$project'
+    | '/admin/'
     | '/projects/$category/'
   fileRoutesByTo: FileRoutesByTo
   to:
@@ -138,11 +174,15 @@ export interface FileRouteTypes {
     | '/events-press'
     | '/team'
     | '/projects'
+    | '/admin/$'
+    | '/api/$'
     | '/projects/$category/$project'
+    | '/admin'
     | '/projects/$category'
   id:
     | '__root__'
     | '/'
+    | '/_payload'
     | '/about'
     | '/awards'
     | '/career'
@@ -151,12 +191,16 @@ export interface FileRouteTypes {
     | '/team'
     | '/projects/$category'
     | '/projects/'
+    | '/_payload/admin/$'
+    | '/_payload/api/$'
     | '/projects/$category/$project'
+    | '/_payload/admin/'
     | '/projects/$category/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  PayloadRoute: typeof PayloadRouteWithChildren
   AboutRoute: typeof AboutRoute
   AwardsRoute: typeof AwardsRoute
   CareerRoute: typeof CareerRoute
@@ -172,6 +216,13 @@ declare module '@tanstack/react-router' {
       path: '/'
       fullPath: '/'
       preLoaderRoute: typeof IndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/_payload': {
+      id: '/_payload'
+      path: ''
+      fullPath: '/'
+      preLoaderRoute: typeof PayloadRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/about': {
@@ -230,6 +281,27 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ProjectsCategoryRouteImport
       parentRoute: typeof ProjectsRoute
     }
+    '/_payload/admin/': {
+      id: '/_payload/admin/'
+      path: '/admin'
+      fullPath: '/admin/'
+      preLoaderRoute: typeof PayloadAdminIndexRouteImport
+      parentRoute: typeof PayloadRoute
+    }
+    '/_payload/admin/$': {
+      id: '/_payload/admin/$'
+      path: '/admin/$'
+      fullPath: '/admin/$'
+      preLoaderRoute: typeof PayloadAdminSplatRouteImport
+      parentRoute: typeof PayloadRoute
+    }
+    '/_payload/api/$': {
+      id: '/_payload/api/$'
+      path: '/api/$'
+      fullPath: '/api/$'
+      preLoaderRoute: typeof PayloadApiSplatRouteImport
+      parentRoute: typeof PayloadRoute
+    }
     '/projects/$category/': {
       id: '/projects/$category/'
       path: '/'
@@ -246,6 +318,21 @@ declare module '@tanstack/react-router' {
     }
   }
 }
+
+interface PayloadRouteChildren {
+  PayloadAdminSplatRoute: typeof PayloadAdminSplatRoute
+  PayloadApiSplatRoute: typeof PayloadApiSplatRoute
+  PayloadAdminIndexRoute: typeof PayloadAdminIndexRoute
+}
+
+const PayloadRouteChildren: PayloadRouteChildren = {
+  PayloadAdminSplatRoute: PayloadAdminSplatRoute,
+  PayloadApiSplatRoute: PayloadApiSplatRoute,
+  PayloadAdminIndexRoute: PayloadAdminIndexRoute,
+}
+
+const PayloadRouteWithChildren =
+  PayloadRoute._addFileChildren(PayloadRouteChildren)
 
 interface ProjectsCategoryRouteChildren {
   ProjectsCategoryProjectRoute: typeof ProjectsCategoryProjectRoute
@@ -276,6 +363,7 @@ const ProjectsRouteWithChildren = ProjectsRoute._addFileChildren(
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  PayloadRoute: PayloadRouteWithChildren,
   AboutRoute: AboutRoute,
   AwardsRoute: AwardsRoute,
   CareerRoute: CareerRoute,

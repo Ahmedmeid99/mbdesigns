@@ -4,8 +4,14 @@ import { Container } from '../components/Container'
 import { EditorialTitle, PageHeroCopy } from '../components/PageHeroCopy'
 import { getCategory, getCategoryProjects } from '../portfolio-data'
 import { getProjectDetail } from '../project-details.generated'
+import { getCMSProject, getCMSProjects } from '../functions/cms-content'
 
 export const Route = createFileRoute('/projects/$category/$project')({
+  loader: ({ params }) => Promise.all([
+    getCMSProject({ data: { slug: params.project } }),
+    getCMSProjects(),
+  ]),
+  staleTime: 0,
   head: ({ params }) => {
     const detail = getProjectDetail(params.project)
     return {
@@ -21,10 +27,11 @@ export const Route = createFileRoute('/projects/$category/$project')({
 
 function SingleProjectPage() {
   const { category: categorySlug, project: projectSlug } = Route.useParams()
-  const category = getCategory(categorySlug)
-  const categoryProjects = getCategoryProjects(categorySlug)
+  const [cmsDetail, cmsCategories] = Route.useLoaderData()
+  const category = cmsCategories?.find((item) => item.slug === categorySlug) ?? getCategory(categorySlug)
+  const categoryProjects = category.detail.projects
   const relatedProjects = categoryProjects.filter((project) => project.slug !== projectSlug)
-  const detail = getProjectDetail(projectSlug)
+  const detail = cmsDetail ?? getProjectDetail(projectSlug)
   const cover = categoryProjects.find((project) => project.slug === projectSlug)
   const [ready, setReady] = useState(false)
   const pageRef = useRef<HTMLDivElement>(null)
@@ -75,8 +82,8 @@ function SingleProjectPage() {
             title={<EditorialTitle lines={[detail.title]} />}
             lead={<>
               <span className="single-project-facts-label">Location: </span><span className="single-project-facts-value">{detail.location.replace(/[.,\s]+$/, '')}</span>{', '}
-              <span className="single-project-facts-label">Space: </span><span className="single-project-facts-value">Project specific</span>{', '}
-              <span className="single-project-facts-label">Scope of work: </span><span className="single-project-facts-value">{scopeForCategory(categorySlug)}</span>
+              <span className="single-project-facts-label">Space: </span><span className="single-project-facts-value">{'space' in detail && detail.space ? detail.space : 'Project specific'}</span>{', '}
+              <span className="single-project-facts-label">Scope of work: </span><span className="single-project-facts-value">{'scopeOfWork' in detail && detail.scopeOfWork ? detail.scopeOfWork : scopeForCategory(categorySlug)}</span>
             </>}
           />
           <div className="single-project-hero-foot">
@@ -134,6 +141,6 @@ function scopeForCategory(category: string) {
   return 'INTERIOR DESIGN & PROJECT DELIVERY'
 }
 
-function projectHeroImage(detail: NonNullable<ReturnType<typeof getProjectDetail>>) {
+function projectHeroImage(detail: { gallery: readonly { src: string; width: number; height: number }[] }) {
   return detail.gallery.find(image => image.width / image.height >= 1.3) ?? detail.gallery[0]
 }

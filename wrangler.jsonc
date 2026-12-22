@@ -2,6 +2,25 @@
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "mb-designs-architecture-studio",
   "compatibility_date": "2026-05-15",
-  "compatibility_flags": ["nodejs_compat"],
-  "main": "@tanstack/react-start/server-entry"
+  "compatibility_flags": ["nodejs_compat", "new_module_registry"],
+  "main": ".output/server/index.mjs",
+  "no_bundle": true,
+  "rules": [{ "type": "ESModule", "globs": ["**/*.mjs", "**/*.js"] }],
+  "assets": {
+    "binding": "ASSETS",
+    "directory": ".output/public"
+  },
+  "vars": {
+    "NODE_ENV": "production",
+    "PAYLOAD_PUBLIC_SERVER_URL": ""
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "mb-designs-cms",
+      "database_id": "00000000-0000-0000-0000-000000000000",
+      "migrations_dir": "src/migrations/cloudflare"
+    }
+  ],
+  "r2_buckets": [{ "binding": "MEDIA", "bucket_name": "mb-designs-media" }]
 }

@@ -41,3 +41,38 @@ This creates `.vercel/output` in Vercel Build Output API format. It contains the
 5. Deploy. `vercel.json` runs `npm run build:vercel` automatically.
 
 The generated `dist` and `.vercel` directories are intentionally ignored by Git because Vercel builds them from the committed source.
+
+## Test CMS CRUD locally
+
+Prepare the local CMS once:
+
+```bash
+npm run cms:setup
+npm run cms:seed
+```
+
+Run the isolated CRUD test:
+
+```bash
+npm run test:cms:crud
+```
+
+The test creates a temporary draft service, reads it, publishes and updates it,
+temporarily swaps two existing services in the Home page order, then restores
+the original order and deletes the temporary record. A safety guard prevents this command from running
+against a non-file database or with `NODE_ENV=production`.
+
+Run both the idempotent data checks and CRUD test:
+
+```bash
+npm run test:cms
+```
+
+Test pagination arrows and page-size values independently:
+
+```bash
+npm run test:cms:pagination
+```
+
+This verifies page 1/2 navigation metadata, prevents duplicate rows between
+adjacent pages, and checks the 10, 25, and 50 rows-per-page sizes.

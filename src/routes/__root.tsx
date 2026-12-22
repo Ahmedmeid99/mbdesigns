@@ -1,16 +1,20 @@
 import type { ReactNode } from 'react'
 import {
   HeadContent,
-  Outlet,
   Scripts,
   createRootRoute,
+  useLocation,
 } from '@tanstack/react-router'
+import { withPayloadRoot } from '@payloadcms/tanstack-start/client'
 import { SiteHeader } from '../components/SiteHeader'
 import { SiteFooter } from '../components/SiteFooter'
+import { getCMSSiteSettings } from '../functions/cms-content'
 import stylesHref from '../styles.css?url'
 import designSystemHref from '../design-system.css?url'
 
 export const Route = createRootRoute({
+  loader: () => getCMSSiteSettings(),
+  staleTime: 0,
   head: () => ({
     meta: [
       { charSet: 'utf-8' },
@@ -31,27 +35,22 @@ export const Route = createRootRoute({
       { rel: 'preload', as: 'image', href: '/assets/images/projects/beb217_466180a7bf63450abb43b2388160a908.webp' },
     ],
   }),
-  component: RootComponent,
+  shellComponent: withPayloadRoot(RootDocument),
 })
 
-function RootComponent() {
-  return (
-    <RootDocument>
-      <Outlet />
-    </RootDocument>
-  )
-}
-
 function RootDocument({ children }: Readonly<{ children: ReactNode }>) {
+  const pathname = useLocation({ select: (location) => location.pathname })
+  const siteSettings = Route.useLoaderData()
+  const isCMS = pathname === '/admin' || pathname.startsWith('/admin/')
   return (
     <html lang="en">
       <head>
         <HeadContent />
       </head>
       <body>
-        <SiteHeader />
+        {!isCMS && <SiteHeader />}
         {children}
-        <SiteFooter />
+        {!isCMS && <SiteFooter settings={siteSettings} />}
         <Scripts />
       </body>
     </html>

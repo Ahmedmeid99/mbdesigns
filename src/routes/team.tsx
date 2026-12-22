@@ -2,12 +2,13 @@ import { createFileRoute } from '@tanstack/react-router'
 import { useEffect, useRef, useState } from 'react'
 import { Container } from '../components/Container'
 import { PageHeroCopy } from '../components/PageHeroCopy'
+import { getCMSTeam } from '../functions/cms-content'
 
 const heroImage = '/assets/images/team/hero.webp'
 
 const portrait = (source: string, _extension: 'jpg' | 'png', _focalPoint = '0.50_0.50') => `/assets/images/team/${source}.webp`
 //  
-const teamGroups = [
+export const teamGroups = [
   { name: 'LEADERSHIP', members: [
     { name: 'MOHAMED BADR', role: 'FOUNDER & CHIEF DESIGNER', image: portrait('beb217_a18c866788764b2aa7716b963dc5dba0', 'png', '0.48_0.26') },
   ] },
@@ -37,6 +38,8 @@ const teamGroups = [
 ] as const
 
 export const Route = createFileRoute('/team')({
+  loader: () => getCMSTeam(),
+  staleTime: 0,
   head: () => ({
     meta: [
       { title: 'Team | MB Designs' },
@@ -48,6 +51,7 @@ export const Route = createFileRoute('/team')({
 })
 
 function TeamPage() {
+  const groups = Route.useLoaderData() ?? teamGroups
   const [ready, setReady] = useState(false)
   const pageRef = useRef<HTMLDivElement>(null)
 
@@ -96,7 +100,7 @@ function TeamPage() {
         <Container as="section" className="team-roster" aria-labelledby="team-roster-title">
           <h2 id="team-roster-title" data-reveal>MEET THE TEAM</h2>
           <div className="team-grid">
-            {teamGroups.flatMap<{ name: string; role: string; image: string }>(group => group.members).map((member, memberIndex) => (
+            {groups.flatMap<{ name: string; role: string; image: string }>(group => group.members).map((member, memberIndex) => (
               <article className="team-card" key={member.name} data-reveal style={{ '--delay': `${(memberIndex % 5) * 75}ms` } as React.CSSProperties}>
                 <div className="team-portrait">
                   <img src={member.image} alt={member.name} width="900" height="1040" loading={memberIndex < 5 ? 'eager' : 'lazy'} decoding="async" />

@@ -1,0 +1,456 @@
+div.table { display: block; }
+.nav__link { padding-block: var(--spacer-1); padding-inline: var(--spacer-2); border-radius: var(--radius-medium); }
+a.nav__link:hover { background: var(--color-bg-secondary); text-decoration: none; }
+.nav__link--selected, .nav__link.active { font-weight: 600; background: var(--color-bg-selected); }
+
+/*
+ * The public design system also defines --control-height (44px) and generic
+ * button sizing. Payload's compact paginator expects its own 32px rhythm.
+ * Keep these controls isolated so both arrows, the page input, and Per Page
+ * remain aligned and independently clickable.
+ */
+:root { --control-height: var(--spacer-4); }
+
+/* Use Payload's focused border without the public site's second focus outline. */
+.form-input:focus,
+.form-input:focus-visible {
+  border-color: var(--field-color-border-focus);
+  outline: 0;
+  outline-offset: 0;
+  box-shadow: none;
+}
+
+.form-input-group:focus-within .form-input:focus-visible {
+  outline: 0;
+  box-shadow: none;
+}
+
+.paginator .clickable-arrow {
+  width: var(--control-height);
+  height: var(--control-height);
+  min-block-size: var(--control-height);
+  flex: 0 0 var(--control-height);
+  padding: 0;
+}
+
+.paginator__page-input {
+  box-sizing: border-box;
+  width: 3rem;
+  min-width: 3rem;
+  height: calc(var(--control-height) - 2px);
+  min-height: calc(var(--control-height) - 2px);
+  padding-inline: var(--spacer-1);
+}
+
+.per-page .btn {
+  height: var(--control-height);
+  min-height: var(--control-height);
+  min-block-size: var(--control-height);
+}
+
+.paginator .clickable-arrow:active,
+.per-page .btn:active { scale: 1; }
+
+/*
+ * The public site styles are loaded by the root document and intentionally
+ * target generic buttons, inputs, and `.icon` elements. Restore Payload's
+ * compact list-toolbar controls here so those global rules do not distort the
+ * admin search field, chevrons, or action buttons.
+ */
+.list-controls .search-input {
+  width: 12rem;
+  height: var(--control-height);
+  min-height: var(--control-height);
+  border: var(--stroke-width-small) solid var(--field-color-border);
+  border-radius: var(--field-border-radius);
+  background: var(--field-color-bg);
+  box-shadow: none;
+  transition-property: border-color, box-shadow;
+  transition-duration: 120ms;
+}
+
+.list-controls .search-input:hover:not(:focus-within) {
+  border-color: var(--field-color-border-hover);
+}
+
+.list-controls .search-input:focus-within {
+  border-color: var(--field-color-border-focus);
+  box-shadow: 0 0 0 2px var(--color-bg), 0 0 0 4px var(--color-border-selected);
+}
+
+.list-controls .search-input__input,
+.list-controls .search-input__input:hover,
+.list-controls .search-input__input:focus,
+.list-controls .search-input__input:focus-visible {
+  height: 100%;
+  min-height: 0;
+  border: 0;
+  border-radius: 0;
+  outline: 0;
+  box-shadow: none;
+  background: transparent;
+}
+
+.list-controls .search-input .icon,
+.list-controls__actions .btn .icon {
+  width: 1rem;
+  height: 1rem;
+  fill: none;
+  stroke: none;
+  stroke-width: 0;
+}
+
+.list-controls .search-input__clear.btn {
+  width: 1.5rem;
+  min-width: 1.5rem;
+  height: 1.5rem;
+  min-height: 1.5rem;
+  min-block-size: 1.5rem;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-medium);
+  background: transparent;
+  scale: 1;
+}
+
+.list-controls .search-input__clear.btn:hover {
+  background: var(--color-bg-transparent-hover);
+}
+
+.list-controls .search-input__clear.btn:focus-visible {
+  outline: var(--accessibility-outline);
+  outline-offset: 1px;
+}
+
+.list-controls__actions .btn {
+  height: var(--control-height);
+  min-height: var(--control-height);
+  min-block-size: var(--control-height);
+  margin: 0;
+  padding: 0 var(--spacer-2);
+  border-radius: var(--button-radius);
+  font-family: var(--text-body-medium-font-family);
+  font-size: var(--text-body-medium-font-size);
+  font-weight: var(--text-body-medium-font-weight);
+  line-height: var(--text-body-medium-line-height);
+  scale: 1;
+  transition-property: color, background-color, border-color, box-shadow, scale;
+  transition-duration: 120ms;
+}
+
+.list-controls__actions .btn__content {
+  gap: var(--spacer-1);
+}
+
+.list-controls__actions .btn__icon {
+  display: flex;
+  width: 1rem;
+  height: 1rem;
+  align-items: center;
+  justify-content: center;
+  color: currentColor;
+}
+
+.list-controls__actions .btn.btn--style-secondary {
+  color: var(--color-text);
+  background: var(--color-bg);
+  border: var(--stroke-width-small) solid var(--special-border-translucent);
+}
+
+.list-controls__actions .btn.btn--style-secondary:hover:not(.btn--disabled) {
+  background: var(--color-bg-secondary-hover);
+  border-color: var(--color-border-strong);
+}
+
+.list-controls__actions .btn.btn--style-primary {
+  color: var(--color-text-onbrand);
+  background: var(--color-bg-brand);
+  border: var(--stroke-width-small) solid var(--color-bg-brand);
+}
+
+.list-controls__actions .btn.btn--style-primary:hover:not(.btn--disabled) {
+  background: var(--color-bg-brand-hover);
+  border-color: var(--color-bg-brand-hover);
+}
+
+.list-controls__actions .btn:focus-visible {
+  outline: 0;
+  box-shadow: 0 0 0 2px var(--color-bg), 0 0 0 4px var(--color-border-selected);
+}
+
+.list-controls__actions .btn:active:not(.btn--disabled) {
+  scale: .96;
+}
+
+/* Add a consistent leading plus glyph to text-based create/add actions. */
+:is(
+  .list-controls__create-new,
+  .list-create-new-doc__create-new-button,
+  .list-header__create-new-button,
+  .create-document-button,
+  .create-document-button__popup-button,
+  .upload__createNewToggler,
+  .relationship-table__add-new,
+  .relationship-table__add-new-polymorphic
+) .btn__content {
+  gap: var(--spacer-1);
+}
+
+:is(
+  .list-controls__create-new,
+  .list-create-new-doc__create-new-button,
+  .list-header__create-new-button,
+  .create-document-button,
+  .create-document-button__popup-button,
+  .upload__createNewToggler,
+  .relationship-table__add-new,
+  .relationship-table__add-new-polymorphic
+) .btn__content::before {
+  content: '';
+  width: 1rem;
+  height: 1rem;
+  flex: 0 0 1rem;
+  background:
+    linear-gradient(currentColor 0 0) center / .625rem 1px no-repeat,
+    linear-gradient(currentColor 0 0) center / 1px .625rem no-repeat;
+}
+
+@media (max-width: 768px) {
+  .list-controls .search-input {
+    width: 100%;
+  }
+}
+
+/* Collapsible rows: keep the drag handle and disclosure icon on a 24px grid. */
+.collapsible__drag {
+  width: 1.5rem;
+  height: 1.5rem;
+  flex: 0 0 1.5rem;
+}
+
+.collapsible__drag .icon,
+.collapsible__indicator .icon {
+  width: 1rem;
+  height: 1rem;
+  fill: none;
+  stroke: none;
+  stroke-width: 0;
+}
+
+.collapsible__indicator {
+  width: 1.5rem;
+  min-width: 1.5rem;
+  height: 1.5rem;
+  min-height: 1.5rem;
+  min-block-size: 1.5rem;
+  padding: 0;
+  border: 0;
+  align-items: center;
+  justify-content: center;
+  scale: 1;
+}
+
+.collapsible__actions {
+  min-height: 1.5rem;
+  padding: 0;
+  gap: var(--spacer-1);
+}
+
+.collapsible .array-actions,
+.collapsible .array-actions .popup__trigger-wrap {
+  width: 1.5rem;
+  height: 1.5rem;
+}
+
+.collapsible .array-actions__button {
+  width: 1.5rem;
+  min-width: 1.5rem;
+  height: 1.5rem;
+  min-height: 1.5rem;
+  min-block-size: 1.5rem;
+  padding: 0;
+  border: 0;
+  align-items: center;
+  justify-content: center;
+  scale: 1;
+}
+
+.collapsible .array-actions__button .icon--more {
+  width: 1rem;
+  height: 1rem;
+  fill: none;
+  stroke: none;
+  stroke-width: 0;
+}
+
+.collapsible .array-actions__button:focus-visible {
+  outline: var(--accessibility-outline);
+  outline-offset: 1px;
+}
+
+/* Relationship controls: center 16px glyphs in consistent, non-overlapping targets. */
+.field-type.relationship .dropdown-indicator {
+  width: 1.5rem;
+  min-width: 1.5rem;
+  height: var(--field-min-height-large);
+  min-height: var(--field-min-height-large);
+  min-block-size: var(--field-min-height-large);
+  padding: 0;
+  align-items: center;
+  justify-content: center;
+  scale: 1;
+}
+
+.field-type.relationship .dropdown-indicator .icon,
+.field-type.relationship .relationship--single-value__drawer-toggler .icon,
+.field-type.relationship .relationship-add-new__add-button .icon {
+  width: 1rem;
+  height: 1rem;
+  fill: none;
+  stroke: none;
+  stroke-width: 0;
+}
+
+.field-type.relationship .relationship--single-value__drawer-toggler {
+  width: 1.5rem;
+  min-width: 1.5rem;
+  height: 1.5rem;
+  min-height: 1.5rem;
+  min-block-size: 1.5rem;
+  margin-inline-start: var(--spacer-1);
+  padding: 0;
+  align-items: center;
+  justify-content: center;
+  scale: 1;
+}
+
+.field-type.relationship .relationship-add-new__add-button {
+  width: var(--field-min-height-large);
+  min-width: var(--field-min-height-large);
+  height: var(--field-min-height-large);
+  min-height: var(--field-min-height-large);
+  min-block-size: var(--field-min-height-large);
+  padding: 0;
+  align-items: center;
+  justify-content: center;
+  scale: 1;
+}
+
+.field-type.relationship .dropdown-indicator:focus-visible,
+.field-type.relationship .relationship--single-value__drawer-toggler:focus-visible,
+.field-type.relationship .relationship-add-new__add-button:focus-visible {
+  outline: var(--accessibility-outline);
+  outline-offset: 1px;
+}
+
+/* File preview toolbar: keep the four actions right-aligned on 32px targets. */
+.file-toolbar__right {
+  margin-inline-start: auto;
+  gap: var(--spacer-1);
+}
+
+.file-toolbar__right :is(.btn, .file-toolbar__icon-link, .copy-to-clipboard) {
+  width: 2rem;
+  min-width: 2rem;
+  height: 2rem;
+  min-height: 2rem;
+  min-block-size: 2rem;
+  padding: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 2rem;
+  scale: 1;
+}
+
+.file-toolbar__right :is(.btn__icon, .icon) {
+  width: 1rem;
+  height: 1rem;
+  flex: 0 0 1rem;
+}
+
+/* Selected upload card: align edit/remove actions and restore legible glyphs. */
+.upload-relationship-details__actions {
+  margin-inline-start: auto;
+  gap: var(--spacer-1);
+}
+
+.upload-relationship-details__action-btn {
+  width: 2rem;
+  min-width: 2rem;
+  height: 2rem;
+  min-height: 2rem;
+  min-block-size: 2rem;
+  padding: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 2rem;
+  scale: 1;
+}
+
+.upload-relationship-details__action-btn :is(.btn__icon, .icon) {
+  width: 1rem;
+  height: 1rem;
+  flex: 0 0 1rem;
+}
+
+/* Array/blocks header: keep Collapse, Show All, and More on one centered row. */
+:is(.array-field, .blocks-field) > header > :is(.array-field__header-wrap, .blocks-field__header-wrap) {
+  align-items: center;
+}
+
+:is(.array-field__header-actions, .blocks-field__header-actions) {
+  margin-inline-start: auto;
+  min-height: 2rem;
+  gap: var(--spacer-1);
+  align-items: center;
+}
+
+:is(.array-field__header-actions, .blocks-field__header-actions) > li {
+  display: flex;
+  align-items: center;
+  min-height: 2rem;
+}
+
+:is(.array-field__header-actions, .blocks-field__header-actions) .btn {
+  min-height: 2rem;
+  min-block-size: 2rem;
+  margin: 0;
+  padding-block: 0;
+  align-items: center;
+  scale: 1;
+}
+
+:is(.array-field__header-action, .blocks-field__header-action) {
+  width: 2rem;
+  min-width: 2rem;
+  height: 2rem;
+  min-height: 2rem;
+  min-block-size: 2rem;
+  padding: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 2rem;
+}
+
+:is(.array-field__header-action, .blocks-field__header-action) .icon {
+  width: 1rem;
+  height: 1rem;
+  flex: 0 0 1rem;
+}
+
+:is(.array-field__header-action, .blocks-field__header-action) :is(.popup__trigger-wrap, .clipboard-action__button) {
+  width: 2rem;
+  min-width: 2rem;
+  height: 2rem;
+  min-height: 2rem;
+  min-block-size: 2rem;
+  margin: 0;
+  padding: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  scale: 1;
+}

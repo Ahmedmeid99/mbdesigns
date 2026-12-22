@@ -4,8 +4,11 @@ import { Container } from '../components/Container'
 import { EditorialTitle, PageHeroCopy } from '../components/PageHeroCopy'
 import { SectionHeading } from '../components/SectionHeading'
 import { getCategory, getCategoryProjects } from '../portfolio-data'
+import { getCMSProjects } from '../functions/cms-content'
 
 export const Route = createFileRoute('/projects/$category/')({
+  loader: () => getCMSProjects(),
+  staleTime: 0,
   head: ({ params }) => {
     const category = getCategory(params.category)
     return {
@@ -21,8 +24,9 @@ export const Route = createFileRoute('/projects/$category/')({
 
 function ProjectCategoryPage() {
   const { category: slug } = Route.useParams()
-  const category = getCategory(slug)
-  const projects = getCategoryProjects(slug)
+  const cmsCategories = Route.useLoaderData()
+  const category = cmsCategories?.find((item) => item.slug === slug) ?? getCategory(slug)
+  const projects = category.detail.projects
   const detail = category.detail
   const [ready, setReady] = useState(false)
   const pageRef = useRef<HTMLDivElement>(null)

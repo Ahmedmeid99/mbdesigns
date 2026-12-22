@@ -119,7 +119,6 @@ export function LocationsMap() {
                 <h3>{active.country}</h3><p>{active.landmark}</p>
               </aside>
             )}
-            <span className="locations-map-caption">AFRICA · MIDDLE EAST · EUROPE</span>
           </div>
         </div>
         <div className="locations-countries" aria-label="Choose a country">

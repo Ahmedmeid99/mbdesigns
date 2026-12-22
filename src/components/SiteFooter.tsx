@@ -13,7 +13,7 @@ const footerLinks = [
   { label: 'CAREER', to: '/career' },
 ] as const
 
-const socialLinks = [
+const defaultSocialLinks = [
   { label: 'FACEBOOK', href: 'https://www.facebook.com/mb.mbdesigns/?locale=ar_AR', network: 'facebook' },
   { label: 'INSTAGRAM', href: 'https://www.instagram.com/mbdesigns.design/', network: 'instagram' },
   { label: 'LINKEDIN', href: 'https://www.linkedin.com/company/mbdesignseg/home/', network: 'linkedin' },
@@ -22,7 +22,37 @@ const socialLinks = [
 const cairoMapUrl = 'https://www.bing.com/maps?cp=30.109478~31.349493&lvl=16&sp=point.30.109478_31.349493_9%20Salah%20El%20Deen%20Fadel%2C%20Al%20Nozha%20Qesm%2C%20Cairo%2C%2011713%2C%20Egypt'
 const dubaiMapUrl = 'https://www.bing.com/maps/search?q=IFZA%20Business%20Park%2C%20DDP%20Building%20A1%2C%20Dubai%20Silicon%20Oasis%2C%20UAE'
 
-type SocialNetwork = (typeof socialLinks)[number]['network']
+const defaultOffices = [
+  {
+    label: 'EGYPT OFFICE',
+    name: 'CAIRO',
+    address: '9 Salah El Deen Fadel\nAl Nozha Qesm, Cairo, 11713, Egypt',
+    mapUrl: cairoMapUrl,
+    phones: ['+20 100 300 3797', '+20 2 2181 1013'],
+  },
+  {
+    label: 'UAE OFFICE',
+    name: 'DUBAI',
+    address: 'IFZA Business Park, DDP Building A1\nDubai Silicon Oasis, UAE',
+    mapUrl: dubaiMapUrl,
+    phones: ['+971 50 255 1477'],
+  },
+] as const
+
+type SiteFooterSettings = {
+  contactEmail: string
+  socialLinks: { label: string; url: string }[]
+  offices: { name: string; address: string; mapUrl: string }[]
+} | null
+
+type SocialNetwork = 'facebook' | 'instagram' | 'linkedin'
+
+const getSocialNetwork = (label: string, url: string): SocialNetwork => {
+  const value = `${label} ${url}`.toLowerCase()
+  if (value.includes('facebook')) return 'facebook'
+  if (value.includes('instagram')) return 'instagram'
+  return 'linkedin'
+}
 
 function SocialIcon({ network }: { network: SocialNetwork }) {
   if (network === 'facebook') {
@@ -50,10 +80,27 @@ function SocialIcon({ network }: { network: SocialNetwork }) {
   )
 }
 
-export function SiteFooter() {
+export function SiteFooter({ settings }: { settings?: SiteFooterSettings }) {
   const footerRef = useRef<HTMLElement>(null)
   const [showScrollTop, setShowScrollTop] = useState(false)
   const [scrollTopOverFooter, setScrollTopOverFooter] = useState(false)
+  const contactEmail = settings?.contactEmail || 'info@mbdesigns.design'
+  const socialLinks = settings?.socialLinks.length
+    ? settings.socialLinks.map((item) => ({
+        label: item.label,
+        href: item.url,
+        network: getSocialNetwork(item.label, item.url),
+      }))
+    : defaultSocialLinks
+  const offices = settings?.offices.length
+    ? settings.offices.map((office, index) => ({
+        label: defaultOffices[index]?.label || 'OFFICE',
+        name: office.name,
+        address: office.address,
+        mapUrl: office.mapUrl,
+        phones: defaultOffices[index]?.phones || [],
+      }))
+    : defaultOffices
 
   useEffect(() => {
     let frame = 0
@@ -107,30 +154,28 @@ export function SiteFooter() {
             </header>
 
             <div className="site-footer-directory">
-              <address>
-                <small>01 / EGYPT OFFICE</small>
-                <strong>CAIRO</strong>
-                <p>9 Salah El Deen Fadel<br />Al Nozha Qesm, Cairo, 11713, Egypt</p>
-                <a href="tel:+201003003797">+20 100 300 3797</a>
-                <a href="tel:+20221811013">+20 2 2181 1013</a>
-                <a className="site-footer-map-link" href={cairoMapUrl} target="_blank" rel="noopener noreferrer">
-                  VIEW ON MAP <ArrowIcon />
-                </a>
-              </address>
-              <address>
-                <small>02 / UAE OFFICE</small>
-                <strong>DUBAI</strong>
-                <p>IFZA Business Park, DDP Building A1<br />Dubai Silicon Oasis, UAE</p>
-                <a href="tel:+971502551477">+971 50 255 1477</a>
-                <a className="site-footer-map-link" href={dubaiMapUrl} target="_blank" rel="noopener noreferrer">
-                  VIEW ON MAP <ArrowIcon />
-                </a>
-              </address>
+              {offices.map((office, index) => (
+                <address key={`${office.name}-${index}`}>
+                  <small>{String(index + 1).padStart(2, '0')} / {office.label}</small>
+                  <strong>{office.name}</strong>
+                  <p>{office.address.split('\n').map((line, lineIndex) => (
+                    <span key={`${line}-${lineIndex}`}>{line}{lineIndex < office.address.split('\n').length - 1 ? <br /> : null}</span>
+                  ))}</p>
+                  {office.phones.map((phone) => (
+                    <a key={phone} href={`tel:${phone.replace(/[^+\d]/g, '')}`}>{phone}</a>
+                  ))}
+                  {office.mapUrl ? (
+                    <a className="site-footer-map-link" href={office.mapUrl} target="_blank" rel="noopener noreferrer">
+                      VIEW ON MAP <ArrowIcon />
+                    </a>
+                  ) : null}
+                </address>
+              ))}
               <div className="site-footer-new-business">
                 <small>03 / NEW BUSINESS</small>
                 <strong>LET’S TALK</strong>
                 <span>Projects, collaborations, careers and press enquiries.</span>
-                <a href="mailto:info@mbdesigns.design">INFO@MBDESIGNS.DESIGN</a>
+                <a href={`mailto:${contactEmail}`}>{contactEmail.toUpperCase()}</a>
                 <nav className="site-footer-social" aria-label="Social media">
                   {socialLinks.map((item) => (
                     <a

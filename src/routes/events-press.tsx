@@ -5,13 +5,14 @@ import { ArrowIcon } from '../components/Icon'
 import { EditorialTitle, PageHeroCopy } from '../components/PageHeroCopy'
 import { SectionHeading } from '../components/SectionHeading'
 import { pressHoverScroll, pressPublications } from '../press-publications'
+import { getCMSEventsPress } from '../functions/cms-content'
 
-type ImageSource = readonly [string, 'jpg' | 'jpeg' | 'png']
+type ImageSource = readonly [string, 'jpg' | 'jpeg' | 'png'] | string
 type EventYear = '2026' | '2025' | '2023' | '2022' | '2020' | '2019' | '2018'
 type HubView = 'events' | 'press'
 
 const eventImage = (id: string) => `/assets/images/events/${id}.webp`
-const image = ([id]: ImageSource) => eventImage(id)
+const image = (source: ImageSource) => typeof source === 'string' ? source : eventImage(source[0])
 
 const heroImage = eventImage('beb217_a1ad0c8b264f477b9b0456fc974ad4bf')
 const pressHero = '/assets/images/events/press-feature-clean.webp'
@@ -86,7 +87,7 @@ type EventItem = {
   cover: ImageSource
   gallery: readonly ImageSource[]
 }
-const events: readonly EventItem[] = [
+export const events: readonly EventItem[] = [
   {
     id: 'sense-of-arrival', year: '2026', title: 'A SENSE OF ARRIVAL', partner: 'TDS · MB DESIGNS × MEUBLE EL CHARK',
     kicker: 'HOSPITALITY AS A LIVED EXPERIENCE',
@@ -150,6 +151,8 @@ const events: readonly EventItem[] = [
 ] as const
 
 export const Route = createFileRoute('/events-press')({
+  loader: () => getCMSEventsPress(),
+  staleTime: 0,
   head: () => ({
     meta: [
       { title: 'Events / Press | MB Designs' },
@@ -161,6 +164,9 @@ export const Route = createFileRoute('/events-press')({
 })
 
 function EventsPressPage() {
+  const cms = Route.useLoaderData()
+  const pageEvents: readonly EventItem[] = cms?.events ?? events
+  const pagePublications = cms?.publications ?? pressPublications
   const [ready, setReady] = useState(false)
   const [view, setView] = useState<HubView>('events')
   const [selected, setSelected] = useState<EventItem | null>(null)
@@ -226,17 +232,17 @@ function EventsPressPage() {
 
           <div className="events-view-tabs" role="tablist" aria-label="Events and press sections">
             <button type="button" role="tab" aria-selected={view === 'events'} className={view === 'events' ? 'is-active' : ''} onClick={() => changeView('events')}>
-              EVENTS <span>{String(events.length).padStart(2, '0')}</span>
+              EVENTS <span>{String(pageEvents.length).padStart(2, '0')}</span>
             </button>
             <button type="button" role="tab" aria-selected={view === 'press'} className={view === 'press' ? 'is-active' : ''} onClick={() => changeView('press')}>
-              PRESS <span>{String(pressPublications.length).padStart(2, '0')}</span>
+              PRESS <span>{String(pagePublications.length).padStart(2, '0')}</span>
             </button>
           </div>
 
           {view === 'events' ? (
             <div role="tabpanel" className="events-panel">
               <div className="event-card-grid">
-                {events.map((item, index) => (
+                {pageEvents.map((item, index) => (
                   <article className="event-browser-card" data-reveal key={item.id} style={{ '--delay': `${index * 70}ms` } as React.CSSProperties}>
                     <button type="button" onClick={() => setSelected(item)} aria-label={`View ${item.title}, ${item.year}`}>
                       <img src={image(item.cover)} alt={`${item.title} event`} width="900" height="1120" loading="lazy" decoding="async" />
@@ -263,10 +269,13 @@ function EventsPressPage() {
                 <p>Explore magazine features, interviews and cover stories about MB Designs. Open a publication to read the full PDF.</p>
               </div>
               <div className="press-publications" aria-label="Press publications">
-                {pressPublications.map((publication) => (
-                  <a
+                {pagePublications.map((publication) => {
+                  const uploadedPages = 'pages' in publication && Array.isArray(publication.pages) ? publication.pages : []
+                  const pageCount = Math.max(1, uploadedPages.length || publication.pageCount)
+                  return (
+                    <a
                     className={`press-publication${publication.slug === 'cover-feature' ? ' press-publication--cover-feature' : ''}`}
-                    href={`/assets/press/${publication.slug}.pdf`}
+                    href={'pdf' in publication && publication.pdf ? publication.pdf : `/assets/press/${publication.slug}.pdf`}
                     key={publication.slug}
                     target="_blank"
                     rel="noopener noreferrer"
@@ -276,15 +285,17 @@ function EventsPressPage() {
                       <div
                         className="press-publication__pages"
                         style={{
-                          height: `${publication.pageCount * 100}%`,
-                          '--page-height': `${100 / publication.pageCount}%`,
-                          '--scroll-distance': `${((publication.pageCount - 1) / publication.pageCount) * 100}%`,
-                          '--scroll-duration': `${'scrollDuration' in publication ? publication.scrollDuration : Math.max(pressHoverScroll.minimumSeconds, publication.pageCount * pressHoverScroll.secondsPerPage)}s`,
+                          height: `${pageCount * 100}%`,
+                          '--page-height': `${100 / pageCount}%`,
+                          '--scroll-distance': `${((pageCount - 1) / pageCount) * 100}%`,
+                          '--scroll-duration': `${'scrollDuration' in publication ? publication.scrollDuration : Math.max(pressHoverScroll.minimumSeconds, pageCount * pressHoverScroll.secondsPerPage)}s`,
                         } as React.CSSProperties}
                       >
-                        {Array.from({ length: publication.pageCount }, (_, pageIndex) => (
+                        {(uploadedPages.length ? uploadedPages : Array.from({ length: pageCount }, (_, pageIndex) =>
+                          `/assets/press/previews/${'previewSlug' in publication ? publication.previewSlug : publication.slug}-${pageIndex + 1}.webp`
+                        )).map((pageSource, pageIndex) => (
                           <img
-                            src={`/assets/press/previews/${'previewSlug' in publication ? publication.previewSlug : publication.slug}-${pageIndex + 1}.webp`}
+                            src={pageSource}
                             alt={pageIndex === 0 ? `${publication.title} first page` : ''}
                             width="640"
                             height="853"
@@ -298,7 +309,8 @@ function EventsPressPage() {
                     <span className="press-publication__edition">{publication.edition}</span>
                     <h3>{publication.title}</h3>
                   </a>
-                ))}
+                  )
+                })}
               </div>
             </div>
           )}

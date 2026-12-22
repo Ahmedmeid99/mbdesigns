@@ -3,8 +3,11 @@ import { useEffect, useRef, useState } from 'react'
 import { Container } from '../components/Container'
 import { PageHeroCopy } from '../components/PageHeroCopy'
 import { SectionHeading } from '../components/SectionHeading'
+import { getCMSAwardOrder } from '../functions/cms-content'
 
 export const Route = createFileRoute('/awards')({
+  loader: () => getCMSAwardOrder(),
+  staleTime: 0,
   head: () => ({
     meta: [
       { title: 'Awards | MB Designs' },
@@ -30,7 +33,7 @@ const awardProjectLocations: Record<string, string> = {
   'kmk-residence-dubai': 'Dubai, UAE',
 }
 
-const awardEntries = [
+export const awardEntries = [
   {
     name: 'EASTOWN DUPLEX',
     category: 'RESIDENTIAL PROPERTY INTERIOR – PRIVATE RESIDENCE',
@@ -55,7 +58,7 @@ const awardEntries = [
   },
 ] as const
 
-const luxuryEntries = [
+export const luxuryEntries = [
   {
     name: 'GRAND RESIDENCE VILLA',
     category: 'BEST LUXURY RESIDENTIAL INTERIOR DESIGN IN EGYPT',
@@ -114,7 +117,7 @@ type CertificateImage = {
   height: number
 }
 
-const certificateSets: ReadonlyArray<{ label: string; year: string; variant?: 'portrait'; images: readonly CertificateImage[] }> = [
+export const certificateSets: ReadonlyArray<{ label: string; year: string; variant?: 'portrait'; images: readonly CertificateImage[] }> = [
   {
     label: 'AFRICAN PROPERTY AWARDS',
     year: '2020–2021',
@@ -191,6 +194,21 @@ const awardLightboxImages = [
 ]
 
 function AwardsPage() {
+  const cmsOrder = Route.useLoaderData()
+  const orderEntries = <T extends { name: string }>(entries: readonly T[]) => cmsOrder?.length
+    ? [...entries].sort((a, b) => {
+        const ai = cmsOrder.indexOf(a.name)
+        const bi = cmsOrder.indexOf(b.name)
+        return (ai < 0 ? Number.MAX_SAFE_INTEGER : ai) - (bi < 0 ? Number.MAX_SAFE_INTEGER : bi)
+      })
+    : entries
+  const pageAwardEntries = orderEntries(awardEntries)
+  const pageLuxuryEntries = orderEntries(luxuryEntries)
+  const pageAwardLightboxImages = [
+    ...certificateSets.flatMap((set) => set.images),
+    ...pageAwardEntries.map((entry) => ({ src: entry.image, alt: `${entry.name} award project`, width: entry.width, height: entry.height })),
+    ...pageLuxuryEntries.map((entry) => ({ src: entry.image, alt: `${entry.name} award project`, width: entry.width, height: entry.height })),
+  ]
   const [ready, setReady] = useState(false)
   const [activeImageIndex, setActiveImageIndex] = useState<number | null>(null)
   const pageRef = useRef<HTMLDivElement>(null)
@@ -231,10 +249,10 @@ function AwardsPage() {
     const handleKeyDown = (event: KeyboardEvent) => {
       if (event.key === 'Escape') setActiveImageIndex(null)
       if (event.key === 'ArrowLeft') {
-        setActiveImageIndex((current) => current === null ? null : (current - 1 + awardLightboxImages.length) % awardLightboxImages.length)
+        setActiveImageIndex((current) => current === null ? null : (current - 1 + pageAwardLightboxImages.length) % pageAwardLightboxImages.length)
       }
       if (event.key === 'ArrowRight') {
-        setActiveImageIndex((current) => current === null ? null : (current + 1) % awardLightboxImages.length)
+        setActiveImageIndex((current) => current === null ? null : (current + 1) % pageAwardLightboxImages.length)
       }
     }
 
@@ -254,7 +272,7 @@ function AwardsPage() {
     setActiveImageIndex(index)
   }
 
-  const activeImage = activeImageIndex === null ? null : awardLightboxImages[activeImageIndex]
+  const activeImage = activeImageIndex === null ? null : pageAwardLightboxImages[activeImageIndex]
 
   return (
     <div ref={pageRef} className={ready ? 'awards-site is-ready' : 'awards-site'}>
@@ -304,7 +322,7 @@ function AwardsPage() {
             startIndex={0}
             onOpen={openImage}
           />
-          {awardEntries.map((entry, index) => (
+          {pageAwardEntries.map((entry, index) => (
             <EditorialAward key={entry.name} entry={entry} reverse={index % 2 === 1} onOpen={(trigger) => openImage(index + certificateLightboxCount, trigger)} />
           ))}
 
@@ -315,9 +333,9 @@ function AwardsPage() {
             variant="luxury"
           />
           <CertificateRow label={certificateSets[1].label} year={certificateSets[1].year} images={certificateSets[1].images} startIndex={2} onOpen={openImage} />
-          <EditorialAward entry={luxuryEntries[0]} onOpen={(trigger) => openImage(certificateLightboxCount + awardEntries.length, trigger)} />
+          <EditorialAward entry={pageLuxuryEntries[0]} onOpen={(trigger) => openImage(certificateLightboxCount + pageAwardEntries.length, trigger)} />
           <CertificateRow label={certificateSets[2].label} year={certificateSets[2].year} images={certificateSets[2].images} startIndex={4} onOpen={openImage} />
-          <EditorialAward entry={luxuryEntries[1]} reverse onOpen={(trigger) => openImage(certificateLightboxCount + awardEntries.length + 1, trigger)} />
+          <EditorialAward entry={pageLuxuryEntries[1]} reverse onOpen={(trigger) => openImage(certificateLightboxCount + pageAwardEntries.length + 1, trigger)} />
 
           <section className="featured-awards" aria-labelledby="featured-awards-title">
             <SectionHeading
@@ -369,17 +387,17 @@ function AwardsPage() {
             <button
               type="button"
               onClick={() => {
-                setActiveImageIndex((current) => current === null ? null : (current - 1 + awardLightboxImages.length) % awardLightboxImages.length)
+                setActiveImageIndex((current) => current === null ? null : (current - 1 + pageAwardLightboxImages.length) % pageAwardLightboxImages.length)
               }}
               aria-label="Previous award image"
             >
               PREVIOUS
             </button>
-            <span>{String(activeImageIndex + 1).padStart(2, '0')} / {String(awardLightboxImages.length).padStart(2, '0')}</span>
+            <span>{String(activeImageIndex + 1).padStart(2, '0')} / {String(pageAwardLightboxImages.length).padStart(2, '0')}</span>
             <button
               type="button"
               onClick={() => {
-                setActiveImageIndex((current) => current === null ? null : (current + 1) % awardLightboxImages.length)
+                setActiveImageIndex((current) => current === null ? null : (current + 1) % pageAwardLightboxImages.length)
               }}
               aria-label="Next award image"
             >
